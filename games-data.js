@@ -3118,6 +3118,56 @@ for(const update of [
  game.checked=REVIEW_CHECKED_20261108;game.note=update[1];
 }
 
+// 2026-11-15 weekly review. Only items actually re-read this week receive this date.
+const REVIEW_CHECKED_20261115='2026-11-15';
+const wowReview20261115={checked:REVIEW_CHECKED_20261115,externalActivity:false};
+addReviewedEvent20261025('wow','wow-us-pilgrims-bounty-2026','感恩节','感恩节','节日活动','2026-11-22','2026-11-30','参与丰年祭餐桌、烹饪与节日任务。','Wowhead与WoWDB LIVE列出美服11月22日至29日；这里只保留外服日期参考，不套用周常偏移，也不生成精确时分秒倒计时。','节日成就、宠物及烹饪相关奖励，以游戏内为准','国服是否同期开放及具体时刻须以游戏内日历为准',{...wowReview20261115,confirmed:false,scheduleReference:'us-calendar',datePrecision:'day',lastDay:'2026-11-29',source:'https://www.wowhead.com/guide/world-events/holidays/pilgrims-bounty',crossSource:'https://www.wowdb.com/world-events',verification:'Wowhead与WoWDB LIVE美服正式服事件日历实际读取；仅作国服日期参考',dateLabel:'11月22日 — 11月29日 · 外服日期参考',usCalendar:{region:'US',timeZone:'America/Los_Angeles',startLocal:'2026-11-22',endLocal:'2026-11-30',mapping:'holiday-local-dates-no-weekly-offset',checked:REVIEW_CHECKED_20261115}});
+addReviewedEvent20261025('wow','wow-us-winter-veil-2026','冬幕节','冬幕节','节日活动','2026-12-15','2027-01-03','参与冬幕节任务、礼物与节日活动。','Wowhead正式服事件日历列出美服12月15日至2027年1月2日；这里只保留外服日期参考，不推算国服时刻。','节日任务、成就、宠物与礼物，以游戏内为准','国服是否同期开放及具体时刻须以游戏内日历为准',{...wowReview20261115,confirmed:false,scheduleReference:'us-calendar',datePrecision:'day',lastDay:'2027-01-02',source:'https://www.wowhead.com/events',verification:'Wowhead美服正式服事件日历实际读取；仅作国服日期参考',dateLabel:'12月15日 — 2027年1月2日 · 外服日期参考',usCalendar:{region:'US',timeZone:'America/Los_Angeles',startLocal:'2026-12-15',endLocal:'2027-01-03',mapping:'holiday-local-dates-no-weekly-offset',checked:REVIEW_CHECKED_20261115}});
+
+const weeklyReview20261115={
+ 'wow-us-arena-20261112':{checked:REVIEW_CHECKED_20261115},
+ 'wow-us-legion-20261119':{checked:REVIEW_CHECKED_20261115},
+ 'wow-us-wq-20261126':{checked:REVIEW_CHECKED_20261115},
+ 'wow-us-anniversary-2026':{checked:REVIEW_CHECKED_20261115},
+ 'wow-darkmoon-202612':{checked:REVIEW_CHECKED_20261115}
+};
+for(const [id,fields] of Object.entries(weeklyReview20261115)){
+ const event=GAME_EVENTS.find(e=>e.id===id);
+ if(!event)throw new Error('Missing 2026-11-15 WoW event: '+id);
+ Object.assign(event,fields);
+ if(event.usCalendar)event.usCalendar={...event.usCalendar,checked:REVIEW_CHECKED_20261115};
+}
+
+const ffReview20261115={checked:REVIEW_CHECKED_20261115,verification:'FF14国服官方公告与专题实际读取',externalActivity:false};
+addReviewedEvent20261025('ff14','ff14-ff16-crossover-2026','FF14 × FF16 · 纵使前路狱火焰毒','FF16联动复刻','限时联动','2026-11-18T16:00:00+08:00','2026-12-09T23:00:00+08:00','推进FF16联动任务，获取联动防具、坐骑和宠物。','活动至12月9日22:59。旧进度可继续推进；已完成过的角色可用季节活动再现重温，但再现不会重复获得任务奖励。若开启再现后未在期限内完成，相关纪念品兑换也会受影响，请预留任务时间。','美堤亚防具套装、托加尔魔笛、小托加尔、克莱夫九宫幻卡及乐谱','任意特职达到50级，并完成主线任务“超越幻想，究极神兵”',{...ffReview20261115,source:'https://ff.web.sdo.com/web8/index.html#/newstab/newscont/395456',official:'https://actff1.web.sdo.com/project/20261029ffxvi/uvjx9y9g2k2p/index.html',dateLabel:'11月18日 16:00 — 12月9日 22:59',deadlineLabel:'12/09 22:59'});
+addReviewedEvent20261025('ff14','ff14-fashion-inspiration-3','时装灵感季 · 第三期','时装灵感季3','网页活动','2026-11-11T14:00:00+08:00','2026-12-02T14:00:00+08:00','浏览官方时装搭配、领取优惠券，或报名成为本期搭配师。','搭配师报名与优惠券领取均截至12月2日14:00；曾参加往期的搭配师也需要重新报名。优惠券使用范围、投稿审核与异常处理以活动页面规则为准。','本期时装优惠券及搭配师展示资格','登录活动页面参与；搭配师另按本期规则重新报名',{checked:REVIEW_CHECKED_20261115,source:'https://ff.web.sdo.com/web8/index.html#/newstab/newscont/395454',official:'https://ff.web.sdo.com/web8/index.html#/newstab/newscont/395454',verification:'FF14国服官方活动公告实际读取',externalActivity:true,dateLabel:'11月11日 14:00 — 12月2日 14:00',deadlineLabel:'12/02 14:00'});
+const gold89={checked:REVIEW_CHECKED_20261115,source:'https://actff1.web.sdo.com/20241130_GoldTrial/',official:'https://actff1.web.sdo.com/20241130_GoldTrial/',crossSource:'https://ff14.cafe/',verification:'国服官方第89期实时配置（GetCurrentActive）与规则核对；背水咖啡厅交叉核对',externalActivity:true};
+addReviewedEvent20261025('ff14','ff14-gold89-duty','黄金的试炼 第89期 · 万魔殿 边境之狱2','黄金试炼89期','网页活动挑战','2026-11-13T13:00:00+08:00','2026-11-16T00:00:00+08:00','以等级同步方式通关万魔殿 边境之狱2，取得本期网页登记资格。','指定副本完成期至11月15日23:59:59；完成后数据通常需要数分钟同步。副本通关不会自动领奖，仍须在11月19日13:00前到官方专题登记；幸运奖励于同日13:00起抽取。','登记后领取金碟币铜卡×2，并参与坐骑、宠物或实物等奖励抽取','正式账号，解锁90级副本万魔殿 边境之狱2，并以等级同步方式完成',{...gold89,dateLabel:'11月13日 13:00 — 11月15日 23:59:59'});
+addReviewedEvent20261025('ff14','ff14-gold89-register','黄金的试炼 第89期 · 网页登记','黄金试炼登记','网页领奖','2026-11-13T13:00:00+08:00','2026-11-19T13:00:00+08:00','用已完成指定副本的角色在专题页面查询并登记。','每账号每期登记一次；登记截止晚于副本挑战截止，与主体活动关联，不单独计入首页统计。','金碟币铜卡×2及额外奖励抽取资格','已在本期挑战期内完成指定副本，并用对应角色登记',{...gold89,parentEvent:'ff14-gold89-duty',dateLabel:'11月13日 13:00 — 11月19日 13:00',deadlineLabel:'11/19 13:00'});
+addReviewedEvent20261025('ff14','ff14-gold89-draw','黄金的试炼 第89期 · 幸运奖励抽取','黄金试炼开奖','开奖节点','2026-11-19T13:00:00+08:00',null,'官方从本期成功登记账号中抽取额外奖励。','开奖从11月19日13:00开始；结果查询配置开放至11月20日13:00。虚拟奖励进入奖励仓库，实物获奖者须按专题规则及时填写收货信息。','黄金坐骑、黄金大河狸、实物及幸运奖品，以实际抽取结果为准','在第89期登记截止前成功登记',{...gold89,parentEvent:'ff14-gold89-duty',milestone:true,dateLabel:'11月19日 13:00 起抽取'});
+
+const fgoReview20261115={checked:REVIEW_CHECKED_20261115,official:'https://game.bilibili.com/fgo/news.html',verification:'FGO简中国服官方公开新闻接口正文逐项核对',externalActivity:false};
+addReviewedEvent20261025('fgo','fgo-archer-coronation-opening','冠位戴冠战：Archer · 开幕纪念支援','Archer冠位战开幕','养成应援','2026-11-13T19:00:00+08:00','2026-11-20T14:00:00+08:00','挑战Archer冠位戴冠战，并利用限时风暴罐0消耗与任务奖励。','冠位战本体自11月13日维护后常驻；风暴罐0消耗、量子追加与限时任务至11月20日13:59。任务奖励领取至11月27日13:59，占星茶壶使用至12月31日23:59。公告中的开幕登录奖励按统一签到规则不展示。','3圣晶石、最多18个占星茶壶；冠位钻研战风暴罐0消耗与量子追加','通关奏章序幕 Ordeal Call 0；限时任务还需选定Archer冠位并完成对应关卡',{...fgoReview20261115,source:'https://api.biligame.com/news/18578.action',dateLabel:'11月13日 19:00 — 11月20日 13:59',timing:'限时挑战与任务至11月20日13:59；任务领奖至11月27日13:59；占星茶壶至12月31日23:59使用。冠位战本体常驻。'});
+addReviewedEvent20261025('fgo','fgo-fop-oc1-review-202611','Final Order Project · 奏章Ⅰ回顾纪念','终章回顾奏章Ⅰ','主线通关应援','2026-11-17T19:00:00+08:00','2026-11-24T14:00:00+08:00','利用奏章Ⅰ自由关卡首次通关前AP消耗0，补完主线相关内容。','只记录国服已公告的一周窗口，不把后续章节或终章日期反推为本活动截止。','奏章Ⅰ自由关卡首次通关前AP消耗0','推进并解锁奏章Ⅰ“虚数罗针内界 平面之月”的对应自由关卡',{...fgoReview20261115,source:'https://api.biligame.com/news/18581.action',dateLabel:'11月17日 19:00 — 11月24日 13:59'});
+addReviewedEvent20261025('fgo','fgo-road-to-final-oc1-medusa','Road to 终章 · 奏章Ⅰ篇 美杜莎（Saber）推荐召唤','奏章Ⅰ美杜莎召唤','推荐召唤','2026-11-17T19:00:00+08:00','2026-11-24T14:00:00+08:00','参与奏章Ⅰ篇纪念推荐召唤。','★5美杜莎（Saber）与★4难敌概率提升；通关奏章Ⅰ后，剧情限定概念礼装「It’s Only a Paper Moon」进入并获得概率提升。详细保底和从者币规则以游戏内召唤详情为准。','概率提升：美杜莎（Saber）、难敌及通关限定概念礼装','解锁召唤功能，持有圣晶石或呼符；概念礼装推荐需通关奏章Ⅰ',{...fgoReview20261115,source:'https://api.biligame.com/news/18582.action',dateLabel:'11月17日 19:00 — 11月24日 13:59'});
+
+const genshinReview20261115={checked:REVIEW_CHECKED_20261115,official:'https://ys.mihoyo.com/main/news',verification:'原神国服TapTap官方入驻账号公告实际读取',externalActivity:false};
+addReviewedEvent20261025('genshin','gs-72-onslaught','幽境危战 · 7.2本期挑战','幽境危战','战斗挑战','2026-11-11T10:00:00+08:00','2026-12-15T04:00:00+08:00','选择难度并连续完成三场限时战斗，领取本期挑战奖励。','整体挑战至12月15日03:59。普通至绝境共六档难度；无畏与绝境奖励必须单人完成，其他难度支持最多4人组队。较高难度通关可一并领取较低难度奖励。','原石、启圣之尘及本期挑战奖励','冒险等阶≥20级并完成魔神任务序章第三幕“巨龙与自由之歌”',{...genshinReview20261115,source:'https://www.taptap.cn/moment/868803018319988591',official:'https://www.taptap.cn/moment/868803018319988591',dateLabel:'11月11日 10:00 — 12月15日 03:59'});
+addReviewedEvent20261025('genshin','gs-72-onslaught-burst','幽境危战 · 紊乱爆发期','紊乱爆发期','限时阶段','2026-11-11T10:00:00+08:00','2026-11-21T04:00:00+08:00','在困难及以上难度完成战斗后，消耗树脂获取自选祝圣秘境奖励。','紊乱爆发期只到11月21日03:59；结束后仍可继续幽境危战主体挑战，但不能再消耗树脂获取本阶段秘境奖励或积累危战勋望。','自选祝圣秘境奖励、额外圣遗物与启圣之尘','冒险等阶≥45级，并完成幽境危战困难或更高难度挑战',{...genshinReview20261115,source:'https://www.taptap.cn/moment/868803018319988591',official:'https://www.taptap.cn/moment/868803018319988591',dateLabel:'11月11日 10:00 — 11月21日 03:59'});
+addReviewedEvent20261025('genshin','gs-miliastra-shanghai-collab','千星奇域 × 乐游上海 · 特别联动关卡上线','千星奇域上海联动','开放节点','2026-11-13',null,'游玩千星奇域与乐游上海推出的特别联动关卡。','官方11月13日宣布关卡正式上线，只公布开放日，未公布关闭日期或固定时刻；这里只标开放节点，不推算截止。','联动关卡体验；是否有额外奖励以游戏内说明为准','唤醒千星奇域奇偶并在游戏内进入对应联动关卡',{...genshinReview20261115,source:'https://www.taptap.cn/moment/870273043203623490',official:'https://www.taptap.cn/moment/870273043203623490',milestone:true,startAt:null,startPrecision:'day',datePrecision:'day',dateLabel:'11月13日正式上线 · 仅列开放日'});
+
+for(const update of [
+ ['wow','11月15日复核WoWDB LIVE与Wowhead正式服事件日历：竞技场练习赛、11月17日时光漫游和11月24日世界任务周原始美服窗口未变，继续映射国服同周周四05:00。新增感恩节与冬幕节外服日期参考；周年庆仍仅作外服参考。11月17日时光漫游已确认是军团再临，但国服实际副本池与机制仍待游戏内核对。'],
+ ['ff14','11月15日读取国服官方新闻、FF16联动专题与黄金试炼实时配置：新增11月18日至12月9日FF16联动复刻、时装灵感季第三期及黄金试炼第89期。第89期指定万魔殿边境之狱2，挑战至11月15日23:59:59，网页登记至11月19日13:00。'],
+ ['endfield','11月15日复核终末地国服公告列表，最新活动公告仍为11月4日烟火邀星河与月映申领；没有把来源未列的新维护日或关闭时刻补入日历。已知11月25日维护前窗口继续按06:00显示。'],
+ ['arknights','11月15日复核国服情报中心与感谢庆典公告：本日16:00开放SideStory第三段与联合行动寻访，11月16日开放复刻时装第二批；这些窗口已在现有数据中。11月8日后未发现新的活动公告；签到、登录赠礼和干员试用继续隐藏。'],
+ ['fgo','11月15日读取国服官方公开新闻接口：新增Archer冠位戴冠战正式开幕后的一周支援、11月17日奏章Ⅰ回顾与美杜莎（Saber）推荐召唤。3700日纪念仅为登录领奖，按统一规则不展示。1亿下载纪念主体与推荐召唤仍按各自官方截止保留。'],
+ ['genshin','11月15日读取TapTap原神官方入驻账号：新增11月11日至12月15日幽境危战、其中至11月21日的紊乱爆发期，以及11月13日千星奇域×乐游上海特别联动关卡开放节点。上半祈愿、砺行修远、千星奇域装扮与创作赛现有截止未变。']
+]){
+ const game=GAMES.find(g=>g.id===update[0]);
+ game.checked=REVIEW_CHECKED_20261115;game.note=update[1];
+}
+
 // Fixed deadlines for weekly resets and announced maintenance dates (UTC+8).
 const STANDARD_DEADLINE_HOURS={wowWeekly:'05:00',endfieldMaintenance:'06:00'};
 for(const e of GAME_EVENTS){
@@ -3127,7 +3177,7 @@ for(const e of GAME_EVENTS){
  const date=wow?e.weeklyResetDate:e.boundaryDate;
  const clock=wow?STANDARD_DEADLINE_HOURS.wowWeekly:STANDARD_DEADLINE_HOURS.endfieldMaintenance;
  e.cutoffBasis='fixed-schedule';
- e.cutoffChecked=wow?REVIEW_CHECKED_20261108:'2026-10-14';
+ e.cutoffChecked=wow?(e.checked||REVIEW_CHECKED_20261108):'2026-10-14';
  e.endAt=date+'T'+clock+':00+08:00';
  e.end=date;
  delete e.datePrecision;
