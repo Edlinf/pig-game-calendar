@@ -3168,6 +3168,82 @@ for(const update of [
  game.checked=REVIEW_CHECKED_20261115;game.note=update[1];
 }
 
+// Weekly review 2026-11-22. Newly published CN schedules are recorded with
+// their own stage, claim and exchange deadlines. Login-only rewards remain
+// excluded, and version-open notices without an official clock stay date-only.
+const REVIEW_CHECKED_20261122='2026-11-22';
+
+const wowReview20261122={
+ 'wow-us-legion-20261119':{},
+ 'wow-us-wq-20261126':{},
+ 'wow-us-anniversary-2026':{},
+ 'wow-us-pilgrims-bounty-2026':{},
+ 'wow-us-winter-veil-2026':{},
+ 'wow-darkmoon-202612':{},
+ 'wow-us-bfa-20261210':{},
+ 'wow-us-sl-20261231':{}
+};
+for(const id of Object.keys(wowReview20261122)){
+ const event=GAME_EVENTS.find(e=>e.id===id);
+ if(!event)throw new Error('Missing 2026-11-22 WoW event: '+id);
+ event.checked=REVIEW_CHECKED_20261122;
+ if(event.usCalendar)event.usCalendar={...event.usCalendar,checked:REVIEW_CHECKED_20261122};
+}
+
+const ffReview20261122={checked:REVIEW_CHECKED_20261122,verification:'FF14国服官方公告与专题实时配置实际读取',externalActivity:true};
+addReviewedEvent20261025('ff14','ff14-evercold-adventure-book','金曦冒险录·银冬将至','银冬将至冒险录','限时商城','2026-11-16T16:00:00+08:00',null,'在官方道具商城购买限时冒险录，衔接7.5主线并为8.0版本做准备。','官方只公布11月16日16:00上架、8.0版本更新维护开始前下架；8.0维护日期和时刻尚未公布，不推算截止，也不生成精确倒计时。','金曦冒险录·银冬将至；具体内容与价格见道具商城','已完成主线任务「晓月之终途」，并满足道具商城购买与使用条件',{...ffReview20261122,source:'https://ff.web.sdo.com/web8/index.html#/newstab/newscont/395589',official:'https://actff1.web.sdo.com/project/20261110evercoldcampaign/o3valaygjemh/index.html',dateLabel:'11月16日 16:00 — 8.0版本更新维护前 · 日期待公告'});
+const gold90={checked:REVIEW_CHECKED_20261122,source:'https://actff1.web.sdo.com/20241130_GoldTrial/',official:'https://actff1.web.sdo.com/20241130_GoldTrial/',crossSource:'https://ff14.cafe/',verification:'国服官方第90期实时配置（GetCurrentActive）与规则核对；背水咖啡厅交叉核对',externalActivity:true};
+addReviewedEvent20261025('ff14','ff14-gold90-duty','黄金的试炼 第90期 · 万魔殿 炼净之狱1','黄金试炼90期','网页活动挑战','2026-11-20T13:00:00+08:00','2026-11-23T00:00:00+08:00','以等级同步方式通关万魔殿 炼净之狱1，取得本期网页登记资格。','指定副本完成期至11月22日23:59:59；完成后数据通常需要数分钟同步。副本通关不会自动领奖，仍须在11月26日13:00前到官方专题登记；幸运奖励于同日13:00起抽取。','登记后领取金碟币铜卡×2，并参与坐骑、宠物或实物等奖励抽取','正式账号，解锁90级副本万魔殿 炼净之狱1，并以等级同步方式完成',{...gold90,dateLabel:'11月20日 13:00 — 11月22日 23:59:59',deadlineLabel:'11/22 23:59:59'});
+addReviewedEvent20261025('ff14','ff14-gold90-register','黄金的试炼 第90期 · 网页登记','黄金试炼登记','网页领奖','2026-11-20T13:00:00+08:00','2026-11-26T13:00:00+08:00','用已完成指定副本的角色在专题页面查询并登记。','每账号每期登记一次；登记截止晚于副本挑战截止，与主体活动关联，不单独计入首页统计。','金碟币铜卡×2及额外奖励抽取资格','已在本期挑战期内完成指定副本，并用对应角色登记',{...gold90,parentEvent:'ff14-gold90-duty',dateLabel:'11月20日 13:00 — 11月26日 13:00',deadlineLabel:'11/26 13:00'});
+addReviewedEvent20261025('ff14','ff14-gold90-draw','黄金的试炼 第90期 · 幸运奖励抽取','黄金试炼开奖','开奖节点','2026-11-26T13:00:00+08:00',null,'官方从本期成功登记账号中抽取额外奖励。','开奖从11月26日13:00开始；结果查询配置开放至11月27日13:00。虚拟奖励进入奖励仓库，实物获奖者须按专题规则及时填写收货信息。','黄金坐骑、黄金大河狸、实物及幸运奖品，以实际抽取结果为准','在第90期登记截止前成功登记',{...gold90,parentEvent:'ff14-gold90-duty',milestone:true,dateLabel:'11月26日 13:00 起抽取'});
+
+const endfieldReview20261122={checked:REVIEW_CHECKED_20261122,source:'https://endfield.hypergryph.com/news/5970',official:'https://endfield.hypergryph.com/news/5970',verification:'终末地国服官方新版本导览公告与前瞻节目情报实际读取'};
+addReviewedEvent20261025('endfield','end-new-version-guide-202611','穿越甚大蘑境与你相逢 · 新版本导览奖励','新版本导览奖励','网页活动','2026-11-21T20:00:00+08:00','2026-11-25T06:00:00+08:00','登录新版本导览专题并领取当期浏览奖励。','网页内容会随版本替换；本期领取按钮仅保留至11月25日06:00。成功领取后奖励发至当前登录账号的角色邮箱，同一期每个账号限领一次。','嵌晶玉×1000、折金票×10000、初级认知载体×8、武器检查套组×4','在专题网页登录游戏账号，并已在游戏内完成创建角色',{...endfieldReview20261122,externalActivity:true,dateLabel:'11月21日 20:00 — 11月25日 06:00',deadlineLabel:'11/25 06:00',cutoffBasis:'fixed-schedule'});
+addReviewedEvent20261025('endfield','end-mushroom-version-open','穿越甚大蘑境与你相逢 · 版本开放','蘑境版本开放','版本节点','2026-11-25',null,'全新版本于11月25日上线，开放旧水坝区域并加入新干员小刻。','官方前瞻只确认11月25日上线，未把维护完成时刻公布为固定开服时刻；这里只标开放日。阵列建设「旧伤弥合」已预告即将开启，具体起止等待后续正式公告。','新区域旧水坝、新干员小刻与后续版本活动','版本更新后登录；各活动前置条件等待正式公告',{...endfieldReview20261122,externalActivity:false,milestone:true,startAt:null,startPrecision:'day',datePrecision:'day',dateLabel:'11月25日上线 · 仅列开放日'});
+
+const arkReview20261122={checked:REVIEW_CHECKED_20261122,source:'https://ak.hypergryph.com/news/2808',official:'https://ak.hypergryph.com/news/2808',verification:'明日方舟国服官方SideStory复刻公告实际读取',externalActivity:false};
+addReviewedEvent20261025('arknights','ark-snow-mountain-1101-rerun','SideStory「雪山降临1101」复刻','雪山降临复刻','SideStory','2026-11-22T04:00:00+08:00','2026-12-02T04:00:00+08:00','推进复刻关卡并完成活动任务，获取活动报酬。','活动关卡开放至12月2日03:59；材料兑换所延续至12月6日03:59。轻量复刻继承上次关卡进度，活动结束后于12月6日04:00常驻加入「曲谱」。','6星活动干员溯光星源及信物、主题家具、模组材料、寻访凭证与养成材料','通关主线1-10',{...arkReview20261122,dateLabel:'11月22日 04:00 — 12月2日 03:59',deadlineLabel:'12/02 03:59',timing:'活动关卡至12月2日03:59；兑换所至12月6日03:59。'});
+addReviewedEvent20261025('arknights','ark-snow-mountain-1101-shop','雪山降临1101 · 材料兑换所','雪山降临兑换','关联兑换','2026-11-22T04:00:00+08:00','2026-12-06T04:00:00+08:00','使用复刻活动材料兑换奖励。','兑换于12月6日03:59关闭；关联主体活动，不单独显示或计数。','溯光星源信物、家具、寻访凭证、模组与养成材料','持有本期活动材料',{...arkReview20261122,parentEvent:'ark-snow-mountain-1101-rerun',dateLabel:'11月22日 04:00 — 12月6日 03:59',deadlineLabel:'12/06 03:59'});
+addReviewedEvent20261025('arknights','ark-thunder-pusher-dark-matter','雷神推进者 · 暗能质子 · 溯光星源','暗能质子时装','限时时装活动','2026-11-22T04:00:00+08:00','2026-12-06T04:00:00+08:00','在时装商店获取溯光星源复刻时装。','本时装与复刻活动同期开放，12月6日03:59下架；不包含干员试用条目。','「雷神推进者」系列时装：暗能质子 - 溯光星源','解锁采购中心，按商店规则获取',{...arkReview20261122,dateLabel:'11月22日 04:00 — 12月6日 03:59',deadlineLabel:'12/06 03:59'});
+
+const fgoReview20261122={checked:REVIEW_CHECKED_20261122,official:'https://game.bilibili.com/fgo/news.html',verification:'FGO简中国服官方公开新闻接口正文逐项核对',externalActivity:false};
+addReviewedEvent20261025('fgo','fgo-rider-assassin-zero-storm-202611','Rider / Assassin冠位戴冠战 · 风暴罐消耗0','骑杀冠位战支援','养成应援','2026-11-21T17:00:00+08:00','2026-11-28T14:00:00+08:00','挑战Rider与Assassin冠位戴冠战时风暴罐消耗降为0。','11月21日维护预计17:00结束后开放，至11月28日13:59。公告中的七次登录奖励按统一签到排除规则不展示。','两类冠位戴冠战风暴罐消耗0','通关「奏章序幕 Ordeal Call 0」并解锁对应冠位戴冠战',{...fgoReview20261122,source:'https://api.biligame.com/news/18605.action',dateLabel:'11月21日 17:00 — 11月28日 13:59',deadlineLabel:'11/28 13:59'});
+addReviewedEvent20261025('fgo','fgo-rider-assassin-summon-202611','Rider / Assassin冠位戴冠战推荐召唤','骑杀冠位召唤','推荐召唤','2026-11-21T17:00:00+08:00','2026-11-28T14:00:00+08:00','33种卡池同时推荐包含限定从者在内的Rider与Assassin职阶从者。','本次不会继承9月Rider池或10月Assassin池的召唤计数；各卡池独立计算确定召唤，详细组合以召唤详情为准。','38骑Rider与33骑Assassin职阶从者的对应推荐召唤','解锁召唤功能，持有圣晶石或呼符',{...fgoReview20261122,source:'https://api.biligame.com/news/18604.action',dateLabel:'11月21日 17:00 — 11月28日 13:59',deadlineLabel:'11/28 13:59'});
+addReviewedEvent20261025('fgo','fgo-habetrot-fp-summon-202611','哈贝特洛特友情点推荐召唤','哈贝特洛特友情召唤','友情点召唤','2026-11-21T17:00:00+08:00','2026-11-28T14:00:00+08:00','使用友情点参与哈贝特洛特限时推荐召唤。','与Rider / Assassin冠位战支援同期开放；友情点召唤不适用圣晶石卡池确定召唤规则。','概率提升：★4哈贝特洛特','解锁友情点召唤并持有友情点',{...fgoReview20261122,source:'https://api.biligame.com/news/18606.action',dateLabel:'11月21日 17:00 — 11月28日 13:59',deadlineLabel:'11/28 13:59'});
+addReviewedEvent20261025('fgo','fgo-fop-oc2-review-202611','Final Order Project · 奏章Ⅱ回顾纪念','终章回顾奏章Ⅱ','主线通关应援','2026-11-24T19:00:00+08:00','2026-12-01T14:00:00+08:00','利用奏章Ⅱ自由关卡首次通关前AP消耗0，补完主线相关内容。','11月24日维护预计19:00结束后开放，至12月1日13:59；公告中的登录奖励不作为日历条目。','奏章Ⅱ自由关卡首次通关前AP消耗0','推进并解锁奏章Ⅱ「不可逆废弃孔 伊底」对应自由关卡',{...fgoReview20261122,source:'https://api.biligame.com/news/18620.action',dateLabel:'11月24日 19:00 — 12月1日 13:59',deadlineLabel:'12/01 13:59'});
+addReviewedEvent20261025('fgo','fgo-road-to-final-oc2-monte-cristo','Road to 终章 · 奏章Ⅱ 岩窟王 基督山推荐召唤','奏章Ⅱ基督山召唤','推荐召唤','2026-11-24T19:00:00+08:00','2026-12-01T14:00:00+08:00','参与奏章Ⅱ篇纪念推荐召唤。','★5岩窟王 基督山、★4亚历山德罗·迪·卡利奥斯特罗及限时概念礼装概率提升；通关奏章Ⅱ后剧情限定礼装进入推荐范围。','概率提升：岩窟王 基督山、卡利奥斯特罗及相关礼装','解锁召唤功能，持有圣晶石或呼符；部分礼装推荐需通关奏章Ⅱ',{...fgoReview20261122,source:'https://api.biligame.com/news/18621.action',dateLabel:'11月24日 19:00 — 12月1日 13:59',deadlineLabel:'12/01 13:59'});
+addReviewedEvent20261025('fgo','fgo-caster-coronation-prelude','冠位戴冠战：Caster · 开幕前夕纪念','Caster冠位战应援','养成应援','2026-11-24T19:00:00+08:00','2026-12-10T14:00:00+08:00','利用Caster职阶强化、修炼场与任务支援，为12月3日开幕的冠位戴冠战做准备。','活动至12月10日13:59。每日任务追加魔术师养成兑换券的窗口为11月25日00:00至12月8日23:59；纯登录奖励按统一规则不展示。','Caster职阶养成加成、修炼场/AP优惠与魔术师养成兑换券','按公告解锁对应Caster强化、修炼场与任务内容',{...fgoReview20261122,source:'https://api.biligame.com/news/18622.action',dateLabel:'11月24日 19:00 — 12月10日 13:59',deadlineLabel:'12/10 13:59',timing:'总体活动至12月10日13:59；每日任务追加兑换券为11月25日00:00—12月8日23:59。'});
+addReviewedEvent20261025('fgo','fgo-caster-coronation-summon','冠位戴冠战：Caster推荐召唤','Caster冠位召唤','推荐召唤','2026-11-24T19:00:00+08:00','2026-12-10T14:00:00+08:00','17种卡池同时推荐包含限定从者在内的41骑Caster职阶从者。','各卡池独立计算确定召唤；对象从者测试关卡同期开放，但按干员试用统一排除规则不另建条目。','41骑Caster职阶从者的对应推荐召唤','解锁召唤功能，持有圣晶石或呼符',{...fgoReview20261122,source:'https://api.biligame.com/news/18623.action',dateLabel:'11月24日 19:00 — 12月10日 13:59',deadlineLabel:'12/10 13:59'});
+addReviewedEvent20261025('fgo','fgo-over-same-sky-november','OVER THE SAME SKY -NOVEMBER- 推荐召唤','同一片天空11月召唤','推荐召唤','2026-11-24T19:00:00+08:00','2026-12-08T14:00:00+08:00','参与关西区域英灵星行纪念推荐召唤。','限定从者宫本武藏、伊什塔尔、埃列什基伽勒等与关西区域特别概念礼装进入本期召唤；详细组合与日替以游戏内为准。特别兑换券登录发放按统一签到规则不展示。','公告所列从者与关西区域英灵星行概念礼装','解锁召唤功能，持有圣晶石或呼符',{...fgoReview20261122,source:'https://api.biligame.com/news/18619.action',dateLabel:'11月24日 19:00 — 12月8日 13:59',deadlineLabel:'12/08 13:59'});
+
+const genshinPatch20261122={
+ 'gs-72-pressure-cubes':{checked:REVIEW_CHECKED_20261122,start:'2026-11-20',startAt:'2026-11-20T10:00:00+08:00',end:'2026-11-30',endAt:'2026-11-30T04:00:00+08:00',source:'https://www.taptap.cn/moment/872242613523056958',official:'https://ys.mihoyo.com/main/news',verification:'原神国服TapTap官方入驻账号7.2活动速递第二期官方图片实际读取',dateLabel:'11月20日 10:00 — 11月30日 03:59',deadlineLabel:'11/30 03:59',detail:'参与挖掘与挑战，完成活动目标获取奖励。官方活动速递图片确认精确窗口；参与条件与逐阶段解锁以游戏内说明为准。'},
+ 'gs-72-photo-record':{checked:REVIEW_CHECKED_20261122,name:'历影定格录',short:'历影定格录',start:'2026-11-27',startAt:'2026-11-27T10:00:00+08:00',end:'2026-12-07',endAt:'2026-12-07T04:00:00+08:00',source:'https://www.taptap.cn/moment/872242613523056958',official:'https://ys.mihoyo.com/main/news',verification:'原神国服TapTap官方入驻账号7.2活动速递第二期官方图片实际读取',dateLabel:'11月27日 10:00 — 12月7日 03:59',deadlineLabel:'12/07 03:59',desc:'完成留影挑战，获取活动奖励。',detail:'官方活动速递图片确认精确窗口；拍摄规则、阶段解锁与参与条件以单项公告和游戏内说明为准。'},
+ 'gs-72-ley-line-overflow':{checked:REVIEW_CHECKED_20261122,start:'2026-12-07',startAt:'2026-12-07T04:00:00+08:00',end:'2026-12-14',endAt:'2026-12-14T04:00:00+08:00',source:'https://www.taptap.cn/moment/872242613523056958',official:'https://ys.mihoyo.com/main/news',verification:'原神国服TapTap官方入驻账号7.2活动速递第二期官方图片实际读取',dateLabel:'12月7日 04:00 — 12月14日 03:59',deadlineLabel:'12/14 03:59',detail:'消耗原粹树脂领取藏金之花或启示之花秘宝奖励时获得双倍产出，每天共可享受3次双倍掉落机会。'}
+};
+for(const [id,fields] of Object.entries(genshinPatch20261122)){
+ const event=GAME_EVENTS.find(e=>e.id===id);
+ if(!event)throw new Error('Missing 2026-11-22 Genshin event: '+id);
+ Object.assign(event,fields);delete event.datePrecision;delete event.lastDay;
+}
+const genshinReview20261122={checked:REVIEW_CHECKED_20261122,source:'https://www.taptap.cn/app/168332/topic?sort=created&type=official',official:'https://ys.mihoyo.com/main/news',verification:'原神国服TapTap官方入驻账号单项公告与官方图片实际读取',externalActivity:false};
+addReviewedEvent20261025('genshin','gs-72-phase2-character-wishes','7.2下半角色活动祈愿 · 华黍由仪 / 呀吼吼博物志','7.2下半角色祈愿','角色活动祈愿','2026-11-24T18:00:00+08:00','2026-12-15T15:00:00+08:00','兹白与莉奈娅分别在两期同期角色活动祈愿中概率提升。','两期角色活动祈愿共享保底次数；同期4星为叶洛亚、爱诺、凝光。且试身手属于试用活动，按统一规则不另建条目。','概率提升：兹白、莉奈娅、叶洛亚、爱诺、凝光','冒险等阶达到祈愿开放条件，使用纠缠之缘',{...genshinReview20261122,source:'https://www.taptap.cn/moment/872242613523056958',dateLabel:'11月24日 18:00 — 12月15日 14:59',deadlineLabel:'12/15 14:59'});
+addReviewedEvent20261025('genshin','gs-72-phase2-weapon-wish','7.2下半神铸赋形 · 朏魄含光 / 霜结的誓金枝','7.2下半武器祈愿','武器活动祈愿','2026-11-24T18:00:00+08:00','2026-12-15T15:00:00+08:00','朏魄含光、霜结的誓金枝及公告所列4星武器概率提升。','5星武器可使用神铸定轨；定轨、命定值及保底继承规则以祈愿详情为准。','概率提升：朏魄含光、霜结的誓金枝及公告所列4星武器','冒险等阶达到祈愿开放条件，使用纠缠之缘',{...genshinReview20261122,source:'https://www.taptap.cn/moment/872242613523056958',dateLabel:'11月24日 18:00 — 12月15日 14:59',deadlineLabel:'12/15 14:59'});
+addReviewedEvent20261025('genshin','gs-72-recorded-wish','集录祈愿 · 炎天铸名','炎天铸名集录祈愿','集录祈愿','2026-11-24T18:00:00+08:00','2026-12-15T15:00:00+08:00','在本期集录祈愿范围中自主定轨1个5星角色或武器。','5星角色范围含瓦雷莎、恰斯卡、希诺宁、玛拉妮、基尼奇；5星武器范围以官方图片与单项公告为准。集录祈愿与溯光祈愿共享保底，和其他祈愿相互独立。','本期定轨5星角色或武器及公告所列4星范围','冒险等阶达到祈愿开放条件，使用纠缠之缘',{...genshinReview20261122,source:'https://www.taptap.cn/moment/872242390428027311',official:'https://www.taptap.cn/moment/872242390428027311',dateLabel:'11月24日 18:00 — 12月15日 14:59',deadlineLabel:'12/15 14:59'});
+addReviewedEvent20261025('genshin','gs-tcg-hot-battle-clever-race','七圣召唤 · 热斗模式：奇策竞驰','奇策竞驰','七圣召唤','2026-11-21T10:00:00+08:00','2026-12-07T04:00:00+08:00','使用本期热斗特殊规则参与七圣召唤对局。','投掷阶段直接获得4个万能元素和4个不同随机元素；每回合第一张行动牌费用-2，切换角色总是快速行动。','幸运牌币等奖励；数量以活动界面为准','冒险等阶≥32级，完成序章第三幕「巨龙与自由之歌」和世界任务「骰子、猫与卡牌的战场」',{...genshinReview20261122,source:'https://www.taptap.cn/moment/872238992341340157',official:'https://www.taptap.cn/moment/872238992341340157',dateLabel:'11月21日 10:00 — 12月7日 03:59',deadlineLabel:'12/07 03:59'});
+
+for(const update of [
+ ['wow','11月22日复核WoWDB LIVE与Wowhead正式服事件日历：军团再临时光漫游、11月24日世界任务周的美服原始窗口未变，继续映射为国服同周周四05:00结束；周年、感恩节、冬幕节继续只作外服日期参考。WoWDB LIVE当前未给出足以替换既有远期窗口的完整稳定排期，因此未猜测新增远期周常；军团再临副本池与国服机制仍待游戏内核对。'],
+ ['ff14','11月22日读取国服官方新闻与黄金试炼实时配置：新增金曦冒险录·银冬将至，因8.0维护日未公布而不生成截止倒计时；新增黄金试炼第90期，指定万魔殿炼净之狱1，挑战至11月22日23:59:59、网页登记至11月26日13:00。'],
+ ['endfield','11月22日读取终末地国服新版本导览与前瞻节目情报：新增11月21日20:00至11月25日06:00网页导览奖励，并只标记「穿越甚大蘑境与你相逢」11月25日开放日。小刻、旧水坝和阵列建设「旧伤弥合」已预告，具体活动起止等待正式公告。'],
+ ['arknights','11月22日读取国服SideStory「雪山降临1101」复刻公告：关卡11月22日04:00至12月2日03:59，兑换与时装至12月6日03:59，并区分关卡、商店和时装截止。签到、登录赠礼和干员试用继续统一隐藏。'],
+ ['fgo','11月22日读取国服官方公开新闻接口：新增Rider/Assassin冠位战风暴罐0消耗与两组召唤，及11月24日起奏章Ⅱ回顾、岩窟王基督山、Caster开幕前夕/推荐召唤和OVER THE SAME SKY-NOVEMBER。所有纯登录奖励继续排除。'],
+ ['genshin','11月22日实际读取国服7.2活动速递长图和单项公告：校正压力方块、历影定格录、地脉移涌精确时刻，新增下半角色/武器/集录祈愿与七圣召唤奇策竞驰；且试身手按试用排除，已公布更新日但没有截止的版本节点不推算。']
+]){
+ const game=GAMES.find(g=>g.id===update[0]);
+ game.checked=REVIEW_CHECKED_20261122;game.note=update[1];
+}
+
 // Fixed deadlines for weekly resets and announced maintenance dates (UTC+8).
 const STANDARD_DEADLINE_HOURS={wowWeekly:'05:00',endfieldMaintenance:'06:00'};
 for(const e of GAME_EVENTS){
