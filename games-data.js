@@ -3452,3 +3452,111 @@ for(const update of [
  game.checked=REVIEW_CHECKED_20261129;
  game.note=update[1];
 }
+
+// Weekly review 2026-12-06. Exact clocks are used only where the CN notice or
+// the named LIVE calendar publishes them. Date-only announcements remain
+// date-only, and pure login rewards or trial stages are not reintroduced.
+const REVIEW_CHECKED_20261206='2026-12-06';
+
+const wowTurbulentSource='https://wow.blizzard.cn/news/24315283/index.html';
+const wowTurbulent=GAME_EVENTS.find(e=>e.id==='wow-turbulent-timeways-202612');
+if(!wowTurbulent)throw new Error('Missing turbulent timeways meta event');
+Object.assign(wowTurbulent,{
+ checked:REVIEW_CHECKED_20261206,
+ source:wowTurbulentSource,
+ official:wowTurbulentSource,
+ crossSource:'https://www.wowhead.com/guide/world-events/turbulent-timeways-timewalking-rewards',
+ verification:'魔兽世界国服官方八周轮换公告实际读取；Wowhead LIVE美服正式服事件日历交叉核对',
+ end:'2027-01-29',endAt:null,lastDay:'2027-01-28',datePrecision:'day',
+ dateLabel:'12月3日 — 2027年1月28日 · 国服官方日期',deadlineLabel:'1/28 · 仅列日期',
+ detail:'国服官方确认12月3日至2027年1月28日连续八周时空漫游。完成一次地下城获得时间流学识，完成四个后升级为时间流精通；任意四周保持时间流精通可获“紊乱时间流之主 VI”成就与坐骑。公告只列活动日期，不生成秒级倒计时。'
+});
+
+const wowWeekly20261206={
+ checked:REVIEW_CHECKED_20261206,confirmed:true,source:wowTurbulentSource,official:wowTurbulentSource,
+ crossSource:'https://www.wowhead.com/events',
+ verification:'国服官方八周轮换公告；Wowhead LIVE美服正式服事件日历实际读取',
+ externalActivity:false,startAt:null,startPrecision:'day',cutoffBasis:'fixed-schedule',
+ timing:'周常每周四北京时间05:00结束。'
+};
+function setWowTurbulentWeek20261206(id,fields){
+ const event=GAME_EVENTS.find(e=>e.id===id);
+ if(!event)throw new Error('Missing turbulent timeways week: '+id);
+ Object.assign(event,wowWeekly20261206,fields);
+ delete event.datePrecision;delete event.lastDay;delete event.scheduleReference;
+}
+setWowTurbulentWeek20261206('wow-us-bfa-20261210',{
+ start:'2026-12-03',end:'2026-12-10',endAt:'2026-12-10T05:00:00+08:00',weeklyResetDate:'2026-12-10',
+ dateLabel:'2026-12-03 — 2026-12-10 05:00',deadlineLabel:'12/10 05:00',
+ detail:'国服官方轮换为争霸艾泽拉斯：阿塔达萨、自由镇、诸王之眠、风暴神殿、塞塔里斯神庙和维克雷斯庄园。Wowhead LIVE美服原始窗口为12月1日07:00至8日06:00（America/Los_Angeles，冬令时）；按用户指定地区轮换映射到国服周四窗口。',
+ usCalendar:{region:'US',timeZone:'America/Los_Angeles',startLocal:'2026-12-01T07:00:00-08:00',endLocal:'2026-12-08T06:00:00-08:00',mapping:'US-Tuesday-to-CN-Thursday',checked:REVIEW_CHECKED_20261206}
+});
+setWowTurbulentWeek20261206('wow-us-sl-20261231',{
+ start:'2026-12-10',end:'2026-12-17',endAt:'2026-12-17T05:00:00+08:00',weeklyResetDate:'2026-12-17',
+ dateLabel:'2026-12-10 — 2026-12-17 05:00',deadlineLabel:'12/17 05:00',
+ detail:'国服官方轮换为暗影国度：彼界、晋升高塔、凋魂之殇、通灵战潮、赤红深渊和赎罪大厅。Wowhead LIVE美服原始窗口为12月8日07:00至15日06:00（America/Los_Angeles，冬令时）；按用户指定地区轮换映射到国服周四窗口。',
+ usCalendar:{region:'US',timeZone:'America/Los_Angeles',startLocal:'2026-12-08T07:00:00-08:00',endLocal:'2026-12-15T06:00:00-08:00',mapping:'US-Tuesday-to-CN-Thursday',checked:REVIEW_CHECKED_20261206}
+});
+function addWowTurbulentWeek20261206(id,name,short,start,reset,usStart,usEnd,pool){
+ addReviewedEvent20261025('wow',id,name,short,'时光漫游',start,reset+'T05:00:00+08:00',
+  '重访当期资料片地下城，完成时光漫游与周常目标。',
+  '国服官方本周副本池：'+pool+'。Wowhead LIVE原始美服窗口为'+usStart+'至'+usEnd+'（America/Los_Angeles，冬令时），按用户指定地区轮换映射为国服同周周四至下周周四05:00。',
+  '时空扭曲徽章、当期周常与地下城奖励；数量及物品等级以国服游戏内为准',
+  '解锁时光漫游地下城并满足国服游戏内参与条件',
+  {...wowWeekly20261206,weeklyResetDate:reset,dateLabel:start+' — '+reset+' 05:00',deadlineLabel:reset.slice(5).replace('-','/')+' 05:00',usCalendar:{region:'US',timeZone:'America/Los_Angeles',startLocal:usStart+':00-08:00',endLocal:usEnd+':00-08:00',mapping:'US-Tuesday-to-CN-Thursday',checked:REVIEW_CHECKED_20261206}});
+}
+addWowTurbulentWeek20261206('wow-us-dragonflight-20261217','巨龙时代 · 时光漫游','巨龙时代漫游','2026-12-17','2026-12-24','2026-12-15T07:00','2026-12-22T06:00','艾杰斯亚学院、注能大厅、奈萨鲁斯、红玉新生法池、碧蓝魔馆、蕨皮山谷');
+addWowTurbulentWeek20261206('wow-us-classic-20261224','经典旧世 · 时光漫游','经典旧世漫游','2026-12-24','2026-12-31','2026-12-22T07:00','2026-12-29T06:00','死亡矿井、厄运之槌（东/西）、斯坦索姆、祖尔法拉克，以及黑石深渊随机团队副本');
+addWowTurbulentWeek20261206('wow-us-tbc-20261231','燃烧的远征 · 时光漫游','燃烧远征漫游','2026-12-31','2027-01-07','2026-12-29T07:00','2027-01-05T06:00','魔导师平台、法力陵墓、鲜血熔炉、生态船、破碎大厅、幽暗沼泽，以及黑暗神殿团队副本');
+addWowTurbulentWeek20261206('wow-us-wrath-20270107','巫妖王之怒 · 时光漫游','巫妖王之怒漫游','2027-01-07','2027-01-14','2027-01-05T07:00','2027-01-12T06:00','艾卓-尼鲁布、灵魂洪炉、古达克、闪电大厅、魔枢、乌特加德城堡，以及奥杜尔团队副本');
+addWowTurbulentWeek20261206('wow-us-cata-20270114','大地的裂变 · 时光漫游','大地裂变漫游','2027-01-14','2027-01-21','2027-01-12T07:00','2027-01-19T06:00','黑石岩窟、时光之末、托维尔失落之城、巨石之核、旋云之巅、潮汐王座，以及火焰之地团队副本');
+addWowTurbulentWeek20261206('wow-us-mop-20270121','熊猫人之谜 · 时光漫游','熊猫人之谜漫游','2027-01-21','2027-01-28','2027-01-19T07:00','2027-01-26T06:00','残阳关、魔古山宫殿、通灵学院、影踪禅院、风暴烈酒酿造厂和青龙寺');
+
+for(const id of ['wow-us-pet-20261203','wow-us-bg-20261203','wow-darkmoon-202612']){
+ const event=GAME_EVENTS.find(e=>e.id===id);if(!event)throw new Error('Missing 2026-12-06 WoW review event: '+id);
+ event.checked=REVIEW_CHECKED_20261206;if(event.usCalendar)event.usCalendar={...event.usCalendar,checked:REVIEW_CHECKED_20261206};
+}
+addReviewedEvent20261025('wow','wow-darkmoon-202701','暗月马戏团 · 2027年1月','1月暗月马戏团','月度活动','2027-01-03','2027-01-10','参与暗月岛小游戏、专业任务与收藏活动。','暗月马戏团每月第一个周日开始，持续七个自然日。本期按固定月度规则为2027年1月3日至9日；按日期展示，不编造小时。','暗月奖券、收藏和专业任务奖励','前往暗月岛，满足相应任务或小游戏条件',{checked:REVIEW_CHECKED_20261206,source:'https://wow-achievement-plan.com/events',verification:'用户指定的固定月度排期',externalActivity:false,confirmed:true,scheduleRule:'first-sunday-week',startAt:null,startPrecision:'day',endAt:null,datePrecision:'day',lastDay:'2027-01-09',dateLabel:'2027年1月3日 — 1月9日',deadlineLabel:'1/09'});
+
+const ffReview20261206={checked:REVIEW_CHECKED_20261206,verification:'FF14国服官方公告与专题实时配置实际读取',externalActivity:true};
+const gold92={...ffReview20261206,source:'https://actff1.web.sdo.com/20241130_GoldTrial/',official:'https://actff1.web.sdo.com/20241130_GoldTrial/',crossSource:'https://ff14.cafe/',verification:'国服官方第92期实时配置（GetCurrentActive）与规则核对；背水咖啡厅交叉核对'};
+addReviewedEvent20261025('ff14','ff14-gold92-duty','黄金的试炼 第92期 · 亚历山大机神城 天动之章1','黄金试炼92期','网页活动挑战','2026-12-04T13:00:00+08:00','2026-12-07T00:00:00+08:00','以等级同步方式通关亚历山大机神城 天动之章1，取得本期网页登记资格。','指定副本完成期至12月6日23:59:59；完成后数据通常需要数分钟同步。副本通关不会自动领奖，仍须在12月10日13:00前到官方专题登记；幸运奖励于同日13:00起抽取。','登记后领取金碟币铜卡×2，并参与坐骑、宠物或实物等奖励抽取','正式账号，解锁60级副本亚历山大机神城 天动之章1，并以等级同步方式完成',{...gold92,dateLabel:'12月4日 13:00 — 12月6日 23:59:59',deadlineLabel:'12/06 23:59:59'});
+addReviewedEvent20261025('ff14','ff14-gold92-register','黄金的试炼 第92期 · 网页登记','黄金试炼登记','网页领奖','2026-12-04T13:00:00+08:00','2026-12-10T13:00:00+08:00','用已完成指定副本的角色在专题页面查询并登记。','每账号每期登记一次；登记截止晚于副本挑战截止，与主体活动关联，不单独计入首页统计。','金碟币铜卡×2及额外奖励抽取资格','已在本期挑战期内完成指定副本，并用对应角色登记',{...gold92,parentEvent:'ff14-gold92-duty',dateLabel:'12月4日 13:00 — 12月10日 13:00',deadlineLabel:'12/10 13:00'});
+addReviewedEvent20261025('ff14','ff14-gold92-draw','黄金的试炼 第92期 · 幸运奖励抽取','黄金试炼开奖','开奖节点','2026-12-10T13:00:00+08:00',null,'官方从本期成功登记账号中抽取额外奖励。','开奖从12月10日13:00开始；结果查询配置开放至12月11日13:00。虚拟奖励进入奖励仓库，实物获奖者须按专题规则填写收货信息。','黄金坐骑、黄金大河狸、实物及幸运奖品，以实际抽取结果为准','在第92期登记截止前成功登记',{...gold92,parentEvent:'ff14-gold92-duty',milestone:true,dateLabel:'12月10日 13:00 起抽取'});
+addReviewedEvent20261025('ff14','ff14-store-collab-goods-202612','官方道具商城 · 限时联动商品','限时联动商品','网页商城','2026-12-04','2027-04-04T15:00:00+08:00','在FF14国服官方道具商城购买本期联动限定商品。','国服公告写“即日起”开放，未给统一开始钟点，因此只按12月4日公告日覆盖；本期售卖至2027年4月4日15:00。具体商品、价格、角色适用范围和到账规则以商城页面为准。','本期联动限定道具，以官方道具商城陈列为准','登录国服官方道具商城并满足商品购买、角色与账号条件',{checked:REVIEW_CHECKED_20261206,source:'https://cqnews.web.sdo.com/api/news/newsDetail?gameCode=ff&id=396284',official:'https://ff.web.sdo.com/web8/index.html#/newstab/newscont/396284',verification:'FF14国服官方道具商城公告实际读取',externalActivity:true,startAt:null,startPrecision:'day',dateLabel:'12月4日起 — 2027年4月4日 15:00',deadlineLabel:'4/04 15:00'});
+
+for(const event of GAME_EVENTS){
+ if(event.game==='endfield'&&event.source==='https://endfield.hypergryph.com/news/5979')event.checked=REVIEW_CHECKED_20261206;
+ if(event.game==='arknights'&&event.source==='https://ak.hypergryph.com/news/4913')event.checked=REVIEW_CHECKED_20261206;
+}
+addReviewedEvent20261025('arknights','ark-stars-wont-sleep-creation','星星不愿入睡 · 多平台创作征集','星星不愿入睡征集','站外投稿','2026-12-02','2027-01-05T00:00:00+08:00','在公告列出的平台按对应赛道进行内容创作、直播或互动。','哔哩哔哩、抖音、微博、小红书、快手、微信游戏圈和QQ频道均截至2027年1月4日23:59；各平台话题、挂载、分区、直播、互动与评选条件不同，须按对应活动页参与。','现金、游戏礼包、数码产品、游戏周边及平台赛道奖励','在所选平台使用指定话题、分区、挂载或互动任务参与',{checked:REVIEW_CHECKED_20261206,source:'https://ak.hypergryph.com/news/8560',official:'https://ak.hypergryph.com/news/8560',verification:'明日方舟国服官方多平台创作征集公告实际读取',externalActivity:true,startAt:null,startPrecision:'day',dateLabel:'12月2日公告后 — 2027年1月4日 23:59',deadlineLabel:'1/04 23:59'});
+
+const fgoReview20261206={checked:REVIEW_CHECKED_20261206,official:'https://game.bilibili.com/fgo/news.html',verification:'FGO简中国服官方公开新闻接口正文逐项核对',externalActivity:false};
+addReviewedEvent20261025('fgo','fgo-caster-coronation-support-202612','冠位戴冠战：Caster · 开幕纪念支援','Caster冠位战支援','养成应援','2026-12-03','2026-12-10T14:00:00+08:00','挑战Caster冠位戴冠战，利用限时风暴罐0消耗与任务奖励。','冠位战本体常驻；12月10日13:59前冠位钻研战无需消耗风暴罐并更易解放冠位星座。限时任务完成至12月10日13:59、领奖至12月17日13:59；占星茶壶使用至2027年1月31日23:59。纯登录奖励按统一规则不展示。','15圣晶石、7圣杯之滴、Caster专用兽之足迹及冠位战支援','通关奏章序幕 Ordeal Call 0并解锁Caster冠位戴冠战；任务按阶段条件完成',{...fgoReview20261206,source:'https://api.biligame.com/news/18654.action',startAt:null,startPrecision:'maintenance',dateLabel:'12月3日维护后 — 12月10日 13:59',deadlineLabel:'12/10 13:59',timing:'挑战与任务至12月10日13:59；任务领奖至12月17日13:59；占星茶壶至2027年1月31日23:59使用。'});
+addReviewedEvent20261025('fgo','fgo-final-supply-operation-202612','最终物资补给作战','最终物资补给','限时活动','2026-12-03','2026-12-10T14:00:00+08:00','在Caster冠位钻研战或活动自由关卡收集魔芒石，参与资源生成。','魔芒石收集至12月10日13:59；未满足终章_序条件的御主也可从活动自由关卡收集。资源生成与奖励抽取另延长至12月17日13:59，并以关联条目保留提醒；结束后魔芒石删除。','圣杯、传承结晶、兽之足迹及从者强化材料','通关并挑战Caster冠位钻研战，或进入活动开放的自由关卡',{...fgoReview20261206,source:'https://api.biligame.com/news/18655.action',startAt:null,startPrecision:'maintenance',dateLabel:'12月3日维护后 — 12月10日 13:59',deadlineLabel:'12/10 13:59',timing:'魔芒石收集至12月10日13:59；资源生成与领奖至12月17日13:59。'});
+addReviewedEvent20261025('fgo','fgo-final-supply-generation-202612','最终物资补给作战 · 资源生成','物资补给资源生成','关联领奖','2026-12-03','2026-12-17T14:00:00+08:00','消耗已收集的魔芒石进行资源池抽选。','资源生成与报酬领取至12月17日13:59；关联主体活动，不在总览或日历中单独显示。结束后未使用的魔芒石删除。','圣杯、传承结晶、兽之足迹及从者强化材料','持有本期魔芒石',{...fgoReview20261206,source:'https://api.biligame.com/news/18655.action',parentEvent:'fgo-final-supply-operation-202612',startAt:null,startPrecision:'maintenance',dateLabel:'12月3日维护后 — 12月17日 13:59',deadlineLabel:'12/17 13:59'});
+addReviewedEvent20261025('fgo','fgo-fop-oc4-review-202612','Final Order Project · 奏章Ⅳ回顾纪念','终章回顾奏章Ⅳ','主线通关应援','2026-12-08T19:00:00+08:00','2026-12-15T19:00:00+08:00','利用奏章Ⅳ自由关卡首次通关前AP消耗0，补完主线相关内容。','12月8日19:00至15日18:59实施奏章Ⅳ自由关卡首次通关前AP消耗0；撤退时也按活动后的AP消耗结算。','奏章Ⅳ自由关卡首次通关前AP消耗0','推进并解锁奏章Ⅳ“人类裁决法庭 三位一体·梅塔特洛尼俄斯”自由关卡',{...fgoReview20261206,source:'https://api.biligame.com/news/18666.action',dateLabel:'12月8日 19:00 — 12月15日 18:59',deadlineLabel:'12/15 18:59'});
+addReviewedEvent20261025('fgo','fgo-road-to-final-oc4-lilith','Road to 终章 · 奏章Ⅳ 莉莉丝推荐召唤','奏章Ⅳ莉莉丝召唤','推荐召唤','2026-12-08T19:00:00+08:00','2026-12-15T14:00:00+08:00','参与奏章Ⅳ篇纪念莉莉丝推荐召唤。','限定★5莉莉丝及公告所列对象从者、概念礼装概率提升；12月10日维护后另有终章开幕全骑推荐召唤中的莉莉丝推荐窗口，不将其截止套入本池。','概率提升：★5莉莉丝及公告所列对象','解锁召唤功能并持有圣晶石或呼符',{...fgoReview20261206,source:'https://api.biligame.com/news/18667.action',dateLabel:'12月8日 19:00 — 12月15日 13:59',deadlineLabel:'12/15 13:59'});
+
+const genshinReview20261206={checked:REVIEW_CHECKED_20261206,official:'https://ys.mihoyo.com/main/news',verification:'原神国服TapTap官方入驻账号公告与官方图片实际读取',externalActivity:false};
+const leyLine72=GAME_EVENTS.find(e=>e.id==='gs-72-ley-line-overflow');
+if(!leyLine72)throw new Error('Missing Genshin ley line overflow event');
+Object.assign(leyLine72,{checked:REVIEW_CHECKED_20261206,source:'https://www.taptap.cn/moment/878049412926934471',official:'https://www.taptap.cn/moment/878049412926934471',verification:'原神国服TapTap官方入驻账号“西风快报员”单项公告实际读取'});
+addReviewedEvent20261025('genshin','gs-teyvat-memorial-site','原神·提瓦特纪念站','提瓦特纪念站','网页活动','2026-12-04',null,'登录提瓦特纪念站，翻阅已开放的旅行纪念篇章。','12月4日起开放“旅行者”“派蒙”篇章，后续篇章将陆续免费开放。官方未公布关闭日期，不推算截止；本网站内容仍在开发中，以实际上线为准。','提瓦特纪念册网页体验；官方未公告额外游戏奖励','冒险等阶≥1级，登录米哈游通行证并绑定原神角色',{checked:REVIEW_CHECKED_20261206,source:'https://www.taptap.cn/moment/878050495602626390?group_id=201765',official:'https://www.taptap.cn/moment/878050495602626390?group_id=201765',verification:'原神国服TapTap官方入驻账号“西风快报员”公告实际读取',externalActivity:true,startAt:null,startPrecision:'day',dateLabel:'12月4日起 · 截止未公布'});
+addReviewedEvent20261025('genshin','gs-73-long-night-web','长夜剪影 · 7.3版本预约网页活动','长夜剪影','网页活动','2026-12-04','2026-12-16T00:00:00+08:00','预约7.3版本并收集七国长夜剪影，领取活动奖励。','活动至12月15日23:59；结束后无法继续参与或领取，须在关闭前完成收集与领取。','原石×120','登录米哈游通行证，按网页要求预约并收集七国剪影',{checked:REVIEW_CHECKED_20261206,source:'https://www.miyoushe.com/planet/article/79983322',official:'https://www.miyoushe.com/planet/article/79983322',verification:'米游社原神国服活动公告正文实际读取',externalActivity:true,startAt:null,startPrecision:'day',dateLabel:'12月4日 — 12月15日 23:59',deadlineLabel:'12/15 23:59'});
+addReviewedEvent20261025('genshin','gs-73-update','7.3版本「她所眷爱的世界」','7.3版本更新','版本节点','2026-12-16',null,'7.3版本于12月16日上线。','官方活动汇总与前瞻回顾只公布12月16日上线，没有把维护完成时刻列为固定开服时刻；这里只标开放日。活动汇总图片已实际读取，但尚未公布各独立限时活动的完整起止日。','7.3版本新剧情、角色、玩法与活动内容','更新客户端后按各玩法与任务条件参与',{...genshinReview20261206,source:'https://www.taptap.cn/moment/878015339458202972',official:'https://www.taptap.cn/moment/878015339458202972',milestone:true,startAt:null,startPrecision:'day',datePrecision:'day',dateLabel:'12月16日上线 · 仅列开放日'});
+addReviewedEvent20261025('genshin','gs-miliastra-star-season','千星创作赛 · 汇星季','千星创作赛汇星季','千星奇域创作赛','2026-12-16',null,'以“结伴同游”为主题，在千星奇域内创作并发布具备社交互动体验的奇域。','官方只公布12月16日正式开启，详细投稿、评选和截止规则待正式页面；不推算版本末截止。活动在游戏内编辑并发布作品，按参与方式标记为游戏内活动。','创作赛评选与活动奖励，待正式页面公布','唤醒千星奇域奇偶，并按正式页面要求创作具备多人或异步社交体验的奇域',{...genshinReview20261206,source:'https://www.taptap.cn/moment/878018282467099851?group_id=201765',official:'https://www.taptap.cn/moment/878018282467099851?group_id=201765',startAt:null,startPrecision:'day',dateLabel:'12月16日正式开启 · 截止待公告'});
+addReviewedEvent20261025('genshin','gs-miliastra-winter-park','千星奇域 · 暖冬欢趣乐园游','暖冬欢趣乐园游','千星奇域','2026-12-28',null,'完成暖冬任务，领取冬日主题奖励。','官方只公布12月28日起开放，没有给出结束日期或固定时刻；不按版本周期推算截止。','限定动作“生气跺脚”、冬日氛围气泡表情、重现晶簇、奇丽凝晶等奖励','唤醒千星奇域奇偶并完成暖冬任务',{...genshinReview20261206,source:'https://www.taptap.cn/moment/878017947308656978?group_id=201765',official:'https://www.taptap.cn/moment/878017947308656978?group_id=201765',startAt:null,startPrecision:'day',dateLabel:'12月28日起 · 截止待公告'});
+
+for(const update of [
+ ['wow','12月6日实际读取国服“紊乱时间流”完整公告与Wowhead LIVE：修正争霸艾泽拉斯为12月3日至10日、暗影国度为12月10日至17日，并补入巨龙时代、经典旧世、燃烧的远征、巫妖王之怒、大地的裂变和熊猫人之谜后续周。各周按用户指定映射至国服周四05:00，保留America/Los_Angeles原始窗口；总活动只按国服12月3日至2027年1月28日日期显示。暗月12月6日至12日及2027年1月3日至9日按固定月度规则。正式服团本/大秘境攻略保留；本周未取得可证实的新首领职责差异，PTR仍不并入正式服。'],
+ ['ff14','12月6日读取国服官方新闻正文与黄金试炼第92期实时配置：本期指定亚历山大机神城天动之章1，挑战至12月6日23:59:59，网页登记至12月10日13:00；开奖为关联节点。新增12月4日起至2027年4月4日15:00的官方道具商城限时联动商品。7.59更新说明不作为活动条目，8.0维护日仍未公布。'],
+ ['endfield','12月6日复核终末地国服公告列表与“穿越甚大蘑境与你相逢”更新说明：现有12月挑战、理智补给、寻访/申领、网页活动和版本维护前待公告窗口保持不变；未把演唱会售票、创作征集之外的来源未列日期补入，也未推算下一维护日。'],
+ ['arknights','12月6日读取国服“星星不愿入睡”创作征集公告：新增12月2日起至2027年1月4日23:59的七平台站外投稿活动。SideStory关卡、星光集市、惊奇幻想夜寻访、时装与礼包现有截止保持不变；签到、纯登录福利与干员试用继续隐藏。'],
+ ['fgo','12月6日通过国服官方公开新闻接口逐篇读取Caster冠位战开幕支援、最终物资补给作战、奏章Ⅳ回顾与莉莉丝推荐召唤。魔芒石收集至12月10日13:59，资源生成至17日13:59并以parentEvent关联；纯登录奖励继续排除。'],
+ ['genshin','12月6日读取TapTap原神官方入驻账号、米游社国服活动正文与7.3官方长图：新增长夜剪影网页预约、提瓦特纪念站、12月16日7.3开放节点、千星创作赛汇星季和12月28日起暖冬欢趣乐园游；复核12月7日至14日地脉移涌。官方图尚未给出其余7.3独立活动与祈愿完整起止日期，未用版本周期补猜。']
+]){
+ const game=GAMES.find(g=>g.id===update[0]);
+ if(!game)throw new Error('Missing game metadata: '+update[0]);
+ game.checked=REVIEW_CHECKED_20261206;game.note=update[1];
+}
