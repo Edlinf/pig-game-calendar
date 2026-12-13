@@ -3560,3 +3560,82 @@ for(const update of [
  if(!game)throw new Error('Missing game metadata: '+update[0]);
  game.checked=REVIEW_CHECKED_20261206;game.note=update[1];
 }
+
+// Weekly review 2026-12-13. New exact clocks below are taken from the named
+// CN announcements or LIVE calendars. Version-maintenance and "coming soon"
+// notices without a published clock or closing date remain open-ended.
+const REVIEW_CHECKED_20261213='2026-12-13';
+
+for(const id of ['wow-us-sl-20261231','wow-us-dragonflight-20261217']){
+ const event=GAME_EVENTS.find(e=>e.id===id);
+ if(!event)throw new Error('Missing 2026-12-13 WoW review event: '+id);
+ event.checked=REVIEW_CHECKED_20261213;
+ if(event.usCalendar)event.usCalendar={...event.usCalendar,checked:REVIEW_CHECKED_20261213};
+}
+wowTurbulent.checked=REVIEW_CHECKED_20261213;
+addReviewedEvent20261025('wow','wow-us-wq-20261210','世界任务奖励周','世界任务奖励周','奖励周','2026-12-10','2026-12-17T05:00:00+08:00','完成世界任务，获取本期额外奖励。','WoWDB LIVE美服正式服事件日历原始窗口为12月8日07:00至15日06:00（America/Los_Angeles，冬令时）。按用户指定的区域轮换规则，将美服当地周二对应国服同周周四，映射为12月10日至17日05:00；具体声望加成、任务和奖励以国服游戏内为准。','本期世界任务奖励；数量与加成以国服游戏内为准','解锁世界任务并满足当期周常任务条件',{checked:REVIEW_CHECKED_20261213,source:'https://www.wowdb.com/world-events/592-world-quest-bonus-event',crossSource:'https://www.wowdb.com/world-events/weekly/',verification:'WoWDB LIVE美服正式服事件日历实际读取；按用户指定区域轮换映射',externalActivity:false,confirmed:true,startAt:null,startPrecision:'day',cutoffBasis:'fixed-schedule',weeklyResetDate:'2026-12-17',dateLabel:'2026-12-10 — 2026-12-17 05:00',deadlineLabel:'12/17 05:00',timing:'周常每周四北京时间05:00结束。',usCalendar:{region:'US',timeZone:'America/Los_Angeles',startLocal:'2026-12-08T07:00:00-08:00',endLocal:'2026-12-15T06:00:00-08:00',mapping:'US-Tuesday-to-CN-Thursday',checked:REVIEW_CHECKED_20261213}});
+addReviewedEvent20261025('wow','wow-us-delves-20261217','地下堡奖励周','地下堡奖励周','奖励周','2026-12-17','2026-12-24T05:00:00+08:00','参与地下堡，获取本期额外奖励。','Wowhead与WoWDB LIVE美服正式服事件日历原始窗口为12月15日07:00至22日06:00（America/Los_Angeles，冬令时）。按用户指定区域轮换规则映射为国服12月17日至24日05:00；地下堡池、任务奖励与国服机制仍以游戏内实际开放为准。','本期地下堡奖励；数量与物品等级以国服游戏内为准','解锁地下堡并满足当期周常任务条件',{checked:REVIEW_CHECKED_20261213,source:'https://www.wowdb.com/world-events/1559-delves-bonus-event',crossSource:'https://www.wowdb.com/world-events/weekly/',verification:'Wowhead / WoWDB LIVE美服正式服事件日历实际读取；按用户指定区域轮换映射',externalActivity:false,confirmed:true,startAt:null,startPrecision:'day',cutoffBasis:'fixed-schedule',weeklyResetDate:'2026-12-24',dateLabel:'2026-12-17 — 2026-12-24 05:00',deadlineLabel:'12/24 05:00',timing:'周常每周四北京时间05:00结束。',usCalendar:{region:'US',timeZone:'America/Los_Angeles',startLocal:'2026-12-15T07:00:00-08:00',endLocal:'2026-12-22T06:00:00-08:00',mapping:'US-Tuesday-to-CN-Thursday',checked:REVIEW_CHECKED_20261213}});
+
+const ffReview20261213={checked:REVIEW_CHECKED_20261213,verification:'FF14国服官方公告、专题或实时配置实际读取',externalActivity:false};
+const gold93={checked:REVIEW_CHECKED_20261213,source:'https://actff1.web.sdo.com/20241130_GoldTrial/',official:'https://actff1.web.sdo.com/20241130_GoldTrial/',crossSource:'https://ff14.cafe/',verification:'国服官方第93期实时配置（GetCurrentActive）与规则核对；背水咖啡厅仅作交叉参考',externalActivity:true};
+addReviewedEvent20261025('ff14','ff14-gold93-duty','黄金的试炼 第93期 · 亚历山大机神城 启动之章4','黄金试炼93期','网页活动挑战','2026-12-11T13:00:00+08:00','2026-12-14T00:00:00+08:00','以等级同步方式通关亚历山大机神城 启动之章4，取得本期网页登记资格。','指定副本完成期至12月13日23:59:59；完成后数据通常需要数分钟同步。副本通关不会自动领奖，仍须在12月17日13:00前到官方专题登记；幸运奖励于同日13:00起抽取。','登记后领取金碟币铜卡×2，并参与坐骑、宠物或实物等奖励抽取','正式账号，解锁60级副本亚历山大机神城 启动之章4，并以等级同步方式完成',{...gold93,dateLabel:'12月11日 13:00 — 12月13日 23:59:59',deadlineLabel:'12/13 23:59:59'});
+addReviewedEvent20261025('ff14','ff14-gold93-register','黄金的试炼 第93期 · 网页登记','黄金试炼登记','网页领奖','2026-12-11T13:00:00+08:00','2026-12-17T13:00:00+08:00','用已完成指定副本的角色在专题页面查询并登记。','每账号每期登记一次；登记截止晚于副本挑战截止，与主体活动关联，不单独计入首页统计。','金碟币铜卡×2及额外奖励抽取资格','已在本期挑战期内完成指定副本，并用对应角色登记',{...gold93,parentEvent:'ff14-gold93-duty',dateLabel:'12月11日 13:00 — 12月17日 13:00',deadlineLabel:'12/17 13:00'});
+addReviewedEvent20261025('ff14','ff14-gold93-draw','黄金的试炼 第93期 · 幸运奖励抽取','黄金试炼开奖','开奖节点','2026-12-17T13:00:00+08:00',null,'官方从本期成功登记账号中抽取额外奖励。','开奖从12月17日13:00开始；虚拟奖励自动发放，实物获奖者须按专题规则及时查看并填写收货信息。','克律索马罗斯、金色魔导复仇者、巨鲶鱼金轿、隆卡黄金笛、黄金大河狸及实物周边等','在第93期登记截止前成功登记',{...gold93,parentEvent:'ff14-gold93-duty',milestone:true,dateLabel:'12月17日 13:00 起抽取'});
+addReviewedEvent20261025('ff14','ff14-starlight-2026','星芒节 · 与承载友情的雪橇','星芒节','季节活动','2026-12-17T16:00:00+08:00','2026-12-31T23:00:00+08:00','前往米·凯特露天剧场，完成星芒节限时任务。','活动任务只能在活动期间接取和推进，12月31日22:59结束后无法完成；部分往届星芒节道具可在季节商店购入。官方专题列出的本期奖励类型为坐骑、庭具与家具。','本期坐骑、庭具、家具及季节商店道具','任意职业15级，从米·凯特露天剧场的阿姆·加兰基处接取任务',{...ffReview20261213,source:'https://cqnews.web.sdo.com/api/news/newsDetail?gameCode=ff&id=396533',official:'https://actff1.web.sdo.com/project/20261208Starlight_Celebration/dwzvq176l1ta/index.html',dateLabel:'12月17日 16:00 — 12月31日 22:59',deadlineLabel:'12/31 22:59'});
+addReviewedEvent20261025('ff14','ff14-cp33-2026','FF14 参展上海 CP33','上海CP33','线下活动','2026-12-26','2026-12-28','前往上海CP33的FF14展位，参与拍照集赞、Coser到场、强敌挑战赛与现场周边活动。','展会日期为12月26日至27日，地点为上海国家会展中心6.1号馆CPS32展位。强敌挑战赛整理券只通过线上抽选，报名至12月14日10:00；展会门票需自行购买。现场周边与赠品数量有限，领取和购买规则以展位公告为准。','热舞绿光眼镜、狂热糖潮亚克力卡套、泽莲尼娅主题T恤及现场周边赠品','持有效漫展门票；各现场活动需按拍照集赞、全套Cos、线上中选或副本解锁等对应条件参与',{checked:REVIEW_CHECKED_20261213,source:'https://cqnews.web.sdo.com/api/news/newsDetail?gameCode=ff&id=396329',official:'https://ff.web.sdo.com/web6/news/newsDetail.asp?id=396329&CategoryID=5310',verification:'FF14国服官方上海CP33展会公告正文实际读取',externalActivity:true,startAt:null,startPrecision:'day',endAt:null,datePrecision:'day',lastDay:'2026-12-27',dateLabel:'12月26日 — 12月27日 · 仅列日期'});
+addReviewedEvent20261025('ff14','ff14-cp33-challenge-register','上海CP33强敌挑战赛 · 线上抽选报名','CP33挑战赛报名','网页报名','2026-12-08','2026-12-14T10:00:00+08:00','提交强敌挑战赛抽选登记，等待官方企微通知抽选结果。','登记表可重复提交并以最后一次为准；须确保微信石之家小程序已绑定游戏账号。预计12月16日前完成抽选，未及时回复官方企微将视为放弃。此登记作为CP33主体活动的关联提醒，不单独展示或计数。','强敌挑战赛整理券抽选资格','微信石之家小程序绑定游戏账号，并提交官方登记表；漫展门票另行购买',{checked:REVIEW_CHECKED_20261213,source:'https://cqnews.web.sdo.com/api/news/newsDetail?gameCode=ff&id=396326',official:'https://ff.web.sdo.com/web6/news/newsDetail.asp?id=396326&CategoryID=5310',verification:'FF14国服官方CP33强敌挑战赛报名公告正文实际读取',externalActivity:true,parentEvent:'ff14-cp33-2026',startAt:null,startPrecision:'day',dateLabel:'12月8日公告后 — 12月14日 10:00',deadlineLabel:'12/14 10:00'});
+
+addReviewedEvent20261025('endfield','end-awards-thanks-202612','感恩答谢 · 致管理员的谢礼','感恩答谢谢礼','邮件赠礼','2026-12-12T12:00:00+08:00',null,'通过游戏内邮件领取项目组为获奖准备的感恩答谢谢礼。','12月12日至14日每天12:00分别发放一封嵌晶玉×1000邮件，总计3000。发放截止写为下次版本更新维护前，但维护日期和时刻尚未公布，因此不推算关闭日或生成截止倒计时。每封邮件有效期30天；这是一组一次性邮件赠礼，不属于累计登录或签到。','嵌晶玉×3000（连续三日各1000）','版本更新维护前创建游戏角色并解锁邮箱功能',{checked:REVIEW_CHECKED_20261213,source:'https://www.taptap.cn/moment/880408412788099414?group_id=323017',official:'https://endfield.hypergryph.com/news',verification:'终末地国服TapTap官方入驻账号公告实际读取',externalActivity:false,dateLabel:'12月12日 12:00起分批发放 · 版本维护前截止待公告',timing:'12月12日、13日、14日每日12:00各发一封；邮件有效期30天。'});
+
+const arkReview20261213={checked:REVIEW_CHECKED_20261213,source:'https://ak.hypergryph.com/news/4912',official:'https://ak.hypergryph.com/news/4912',verification:'明日方舟国服官方活动公告正文实际读取',externalActivity:false};
+addReviewedEvent20261025('arknights','ark-unpermitted-land-rerun','SideStory「未许之地」复刻','未许之地复刻','SideStory','2026-12-16T04:00:00+08:00','2026-12-26T04:00:00+08:00','推进「天空生活展会」「逃离哥伦比亚」活动关卡并完成「浮空舱检修单」任务。','活动关卡至12月26日03:59；活动整体与平流层售楼处兑换延长至12月30日03:59，兑换作为关联提醒保留。轻量化复刻继承此前关卡与首通进度；部分不可重复奖励转换为情报凭证，蚀刻章条件按本次公告调整。','活动干员天空盒、天空生活体验舱家具、模组材料、天空氧气瓶等','通关主线1-10',{...arkReview20261213,dateLabel:'12月16日 04:00 — 12月26日 03:59',deadlineLabel:'12/26 03:59',timing:'关卡至12月26日03:59；任务与平流层售楼处至12月30日03:59。'});
+addReviewedEvent20261025('arknights','ark-unpermitted-land-shop','未许之地复刻 · 平流层售楼处','未许之地兑换','商店兑换','2026-12-16T04:00:00+08:00','2026-12-30T04:00:00+08:00','使用天空氧气瓶兑换活动商店物品。','活动关卡12月26日03:59关闭；商店继续至12月30日03:59。此条关联主体活动，不在首页统计或月历中单独展示。','天空盒信物、家具、寻访凭证、高级素材、龙门币与作战记录等','持有本期天空氧气瓶',{...arkReview20261213,parentEvent:'ark-unpermitted-land-rerun',dateLabel:'12月16日 04:00 — 12月30日 03:59',deadlineLabel:'12/30 03:59'});
+addReviewedEvent20261025('arknights','ark-above-reality-600m-rerun','现实之上六百米 · 限时寻访复刻','现实之上六百米','寻访','2026-12-16T16:00:00+08:00','2026-12-30T04:00:00+08:00','参与限时标准寻访复刻。','6星娜斯提占6星出率50%；5星响石、嘉辛塔合计占5星出率50%。连续150次未获得本池概率提升6星时，下一次获得的6星必为娜斯提；完整保底与可出现范围以寻访详情为准。','概率提升：娜斯提、响石、嘉辛塔','解锁寻访功能，使用合成玉、源石或寻访凭证',{...arkReview20261213,dateLabel:'12月16日 16:00 — 12月30日 03:59',deadlineLabel:'12/30 03:59'});
+addReviewedEvent20261025('arknights','ark-unpermitted-land-shop-items','未许之地复刻 · 新装与主题家具','未许之地时装家具','限时商城','2026-12-16T04:00:00+08:00','2026-12-30T04:00:00+08:00','在采购中心购买天空盒新装“探天”与天空生活体验舱主题家具。','时代系列新装“探天 - 天空盒”限时上架；主题家具部分由活动奖励与兑换获取，部分在家具商店限时售卖。各项均至12月30日03:59。','天空盒新装“探天”与天空生活体验舱主题家具','解锁采购中心；时装与家具按游戏内标价购买，活动部分按关卡与商店条件获取',{...arkReview20261213,dateLabel:'12月16日 04:00 — 12月30日 03:59',deadlineLabel:'12/30 03:59'});
+
+const fgoReview20261213={checked:REVIEW_CHECKED_20261213,official:'https://game.bilibili.com/fgo/news.html',verification:'FGO简中国服官方公开新闻接口正文逐项核对',externalActivity:false};
+addReviewedEvent20261025('fgo','fgo-final-order-eve-202612','「第2部 终章」开幕前夕纪念活动','终章开幕前夕','纪念活动','2026-12-10T19:00:00+08:00','2026-12-20T14:00:00+08:00','利用终章开幕前夕的强化、任务与主线应援，完成终章准备。','主体活动至12月20日维护前。非签到内容包括英灵极点兑换券任务及21种限定礼装交换、从者强化大成功/极大成功率3倍且经验值2倍、冠位星座解放任务等；纯登录奖励已按统一规则移除。任务领奖至12月25日10:59、英灵极点交换至12月25日13:59、冠位任务至12月29日13:59且领奖至2027年1月7日13:59，占星茶壶至1月31日23:59，均作为主体详情提醒。','英灵极点限定概念礼装、强化加成、冠位星座任务奖励及主线支援','通关特异点F并按各任务、主线与冠位星座条件参与',{...fgoReview20261213,source:'https://api.biligame.com/news/18688.action',dateLabel:'12月10日 19:00 — 12月20日 13:59',deadlineLabel:'12/20 13:59',timing:'主体至12月20日维护前；英灵极点交换至12月25日13:59；冠位任务至12月29日13:59。'});
+addReviewedEvent20261025('fgo','fgo-all-coronation-zero-pots-202612','全「冠位戴冠战」风暴罐消耗0','全冠位战0消耗','冠位战应援','2026-12-10T19:00:00+08:00','2026-12-20T14:00:00+08:00','挑战全部职阶冠位钻研战时，风暴罐消耗降为0。','所有Saber、Archer、Lancer、Rider、Caster、Assassin、Berserker与Extra冠位戴冠战均在范围内。公告中的10日登录奖励按统一签到规则不展示。','全部冠位钻研战风暴罐消耗0','Caster以外通关奏章序幕 Ordeal Call 0；Caster通关第2部终章_序前半',{...fgoReview20261213,source:'https://api.biligame.com/news/18687.action',dateLabel:'12月10日 19:00 — 12月20日 13:59',deadlineLabel:'12/20 13:59'});
+addReviewedEvent20261025('fgo','fgo-heroic-spirit-extreme-summon','「第2部 终章」开幕！英灵极点推荐召唤','英灵极点召唤','推荐召唤','2026-12-10T19:00:00+08:00','2026-12-20T14:00:00+08:00','参与限定概念礼装“英灵极点”推荐召唤。','21种“英灵极点”限定概念礼装为推荐对象；从者不是概率提升对象，因此本池不适用确定召唤。具体从者范围、礼装和每日付费单抽规则以召唤详情为准。','概率提升：21种★4英灵极点限定概念礼装','解锁召唤功能并持有圣晶石或呼符',{...fgoReview20261213,source:'https://api.biligame.com/news/18686.action',dateLabel:'12月10日 19:00 — 12月20日 13:59',deadlineLabel:'12/20 13:59'});
+addReviewedEvent20261025('fgo','fgo-final-order-all-servants-summon','「第2部 终章」开幕！从者全骑推荐召唤','终章全骑召唤','推荐召唤','2026-12-10T19:00:00+08:00','2026-12-29T14:00:00+08:00','在分时开放的184种召唤卡池中召唤363骑推荐从者。','各职阶、从者与日程分池开放；同名推荐召唤在重复开放期间继承召唤次数，但不同召唤内容分别计数。具体卡池范围、日程、确定召唤与保底规则以官方召唤详情为准。','363骑从者分时推荐召唤','解锁召唤功能并持有圣晶石或呼符',{...fgoReview20261213,source:'https://api.biligame.com/news/18676.action',crossSource:'https://fgo.wiki/w/%E3%80%8C%E7%AC%AC2%E9%83%A8_%E7%BB%88%E7%AB%A0%E3%80%8D%E5%BC%80%E5%B9%95%EF%BC%81_%E4%BB%8E%E8%80%85%E5%85%A8%E9%AA%91%E6%8E%A8%E8%8D%90%E5%8F%AC%E5%94%A4',dateLabel:'12月10日 19:00 — 12月29日 13:59',deadlineLabel:'12/29 13:59'});
+addReviewedEvent20261025('fgo','fgo-final-order-friend-point-summons','「第2部 终章」开幕！6种友情点召唤','终章友情点召唤','友情点召唤','2026-12-10T19:00:00+08:00','2026-12-29T14:00:00+08:00','参与再开放的6种友情点召唤卡池。','6种历史友情点卡池与常驻友情点召唤同时开放；本次各卡池可进行每日1次免费的10连召唤。这是召唤入口内福利，不是累计登录签到。具体卡池内容以召唤详情为准。','6种友情点召唤及各池每日1次免费10连','解锁友情点召唤功能',{...fgoReview20261213,source:'https://api.biligame.com/news/18685.action',dateLabel:'12月10日 19:00 — 12月29日 13:59',deadlineLabel:'12/29 13:59'});
+addReviewedEvent20261025('fgo','fgo-final-order-all-chapters-review','Final Order Project · 第2部全章回顾纪念','终章全章回顾','主线通关应援','2026-12-15T19:00:00+08:00','2026-12-20T14:00:00+08:00','利用第2部第1章至奏章Ⅳ自由关卡首次通关前AP消耗0，补完主线内容。','Lostbelt No.1至No.7及奏章I至IV的自由关卡首次通关前AP消耗降为0；主线第1部、亚种特异点、主线物语自由关卡不在范围内。撤退时也按活动后的AP消耗结算。','第2部与奏章I—IV自由关卡首次通关前AP消耗0','推进并解锁第2部与奏章I—IV相应自由关卡',{...fgoReview20261213,source:'https://api.biligame.com/news/18704.action',dateLabel:'12月15日 19:00 — 12月20日 13:59',deadlineLabel:'12/20 13:59'});
+const fgoMaintenanceBoundary20261220={
+ 'fgo-final-order-eve-202612':'12月10日 19:00 — 12月20日维护前 · 时刻待公告',
+ 'fgo-all-coronation-zero-pots-202612':'12月10日 19:00 — 12月20日维护前 · 时刻待公告',
+ 'fgo-heroic-spirit-extreme-summon':'12月10日 19:00 — 12月20日维护前 · 时刻待公告',
+ 'fgo-final-order-all-chapters-review':'12月15日 19:00 — 12月20日维护前 · 时刻待公告'
+};
+for(const [id,dateLabel] of Object.entries(fgoMaintenanceBoundary20261220)){
+ const event=GAME_EVENTS.find(e=>e.id===id);
+ if(!event)throw new Error('Missing FGO maintenance-boundary event: '+id);
+ Object.assign(event,{end:null,endAt:null,boundaryDate:'2026-12-20',dateLabel});
+ delete event.deadlineLabel;
+}
+GAME_EVENTS.find(e=>e.id==='fgo-final-order-eve-202612').timing='主体至12月20日维护前，维护时刻待公告；英灵极点交换至12月25日13:59；冠位任务至12月29日13:59。';
+const fgoFinalOpen=GAME_EVENTS.find(e=>e.id==='fgo-final-order-main-open');
+if(!fgoFinalOpen)throw new Error('Missing FGO final order open milestone');
+Object.assign(fgoFinalOpen,{checked:REVIEW_CHECKED_20261213,source:'https://api.biligame.com/news/18705.action',official:'https://game.bilibili.com/fgo/news.html',verification:'FGO简中国服官方终章开幕公告实际读取',start:'2026-12-20',startAt:null,startPrecision:'day',datePrecision:'day',dateLabel:'12月20日维护后开放 · 仅列开放日'});
+
+const genshinReview20261213={checked:REVIEW_CHECKED_20261213,official:'https://ys.mihoyo.com/main/news',verification:'原神国服TapTap官方入驻账号公告与官方活动汇总图片实际读取',externalActivity:false};
+addReviewedEvent20261025('genshin','gs-73-phase1-character-wishes','7.3上半角色活动祈愿 · 极夜初晓时 / 奉星执仪','7.3上半角色祈愿','角色活动祈愿','2026-12-16',null,'安娜丝塔夏与达妮卡分别在两期同期角色活动祈愿中概率提升。','官方角色说明只确认12月16日7.3版本更新后开启，没有公布国服结束日期或固定开服时刻；不按社区卡池周期补写截止。同期4星角色、共享保底与完整概率以游戏内祈愿详情为准。','概率提升：安娜丝塔夏、达妮卡及同期公告所列4星角色','冒险等阶达到祈愿开放条件，使用纠缠之缘',{...genshinReview20261213,source:'https://www.taptap.cn/moment/878052693136901664?group_id=201765',crossSource:'https://www.taptap.cn/moment/878950676380519470',startAt:null,startPrecision:'version',dateLabel:'12月16日 7.3版本更新后 — 截止待公告'});
+addReviewedEvent20261025('genshin','gs-73-phase1-weapon-wish','7.3上半神铸赋形 · 银昼 / 春潮','7.3上半武器祈愿','武器活动祈愿','2026-12-16',null,'全新5星武器弓“银昼”与双手剑“春潮”概率提升。','官方武器说明只确认12月16日7.3版本更新后开启，没有公布结束日期或固定开服时刻；不按版本周期推算。同期4星武器、神铸定轨和保底规则以游戏内祈愿详情为准。','概率提升：弓·银昼、双手剑·春潮及同期公告所列4星武器','冒险等阶达到祈愿开放条件，使用纠缠之缘',{...genshinReview20261213,source:'https://www.taptap.cn/moment/879315602882169651',official:'https://www.taptap.cn/moment/879315602882169651',startAt:null,startPrecision:'version',dateLabel:'12月16日 7.3版本更新后 — 截止待公告'});
+addReviewedEvent20261025('genshin','gs-73-winds-refrain-flowers-name','风之歌与花之名','风之歌与花之名','版本主题活动','2026-12-31',null,'参与7.3版本主题活动，推进活动剧情与玩法。','官方7.3活动汇总图片确认活动内容，官方武器说明只公布12月31日开启；未公布关闭日期或固定时刻，不按版本周期推算。其余阶段、参与条件和精确截止待单项公告。','双手剑·炎烈狮牙及其精炼材料、原石与活动奖励','具体冒险等阶、魔神任务与活动任务前置待单项公告',{...genshinReview20261213,source:'https://www.taptap.cn/moment/879315602882169651',crossSource:'https://www.taptap.cn/moment/878015339458202972',startAt:null,startPrecision:'day',dateLabel:'12月31日开启 · 截止待公告'});
+for(const id of ['gs-73-update','gs-miliastra-star-season','gs-miliastra-winter-park']){
+ const event=GAME_EVENTS.find(e=>e.id===id);
+ if(!event)throw new Error('Missing 2026-12-13 Genshin review event: '+id);
+ event.checked=REVIEW_CHECKED_20261213;
+}
+
+for(const update of [
+ ['wow','12月13日再次读取Wowhead / WoWDB LIVE与国服紊乱时间流公告：暗影国度漫游与世界任务奖励周为12月10日至17日05:00；下一周巨龙时代漫游与地下堡奖励周为12月17日至24日05:00。新增奖励周保留America/Los_Angeles原始窗口，按用户指定区域轮换映射；现有团本、大秘境与三职责速查保留，本周未取得足以改写正式服攻略的国服实证。'],
+ ['ff14','12月13日读取国服官方公告、星芒节专题和黄金试炼第93期实时配置：新增12月17日至31日星芒节、第93期启动之章4挑战/登记/开奖，以及12月26日至27日上海CP33与12月14日10:00线上抽选报名提醒。8.0维护日期仍未公布。'],
+ ['endfield','12月13日读取终末地国服官方入驻账号感恩答谢公告：12月12日至14日每日12:00发放嵌晶玉1000，总计3000；创建角色并解锁邮箱的资格截止写为下次版本维护前。维护日期未知，未推算关闭日；一次性邮件未误判为签到。'],
+ ['arknights','12月13日读取国服SideStory“未许之地”复刻完整公告：活动关卡12月16日04:00至26日03:59，商店、时装与家具至30日03:59；现实之上六百米寻访为12月16日16:00至30日03:59。商店用parentEvent关联主体；签到和干员试用继续排除。'],
+ ['fgo','12月13日通过国服官方公开新闻接口逐篇读取终章开幕前夕、全冠位战0消耗、英灵极点与全骑推荐召唤、6种友情点召唤及第2部全章回顾。登录奖励从混合公告中剔除，任务领奖、礼装交换和占星茶壶期限保留在主体详情；终章本篇仍只标12月20日维护后开放日。'],
+ ['genshin','12月13日读取TapTap原神官方入驻账号角色/武器公告与7.3官方活动汇总图片：新增12月16日版本更新后开启的安娜丝塔夏/达妮卡角色祈愿和银昼/春潮武器祈愿，以及12月31日开启的“风之歌与花之名”。详寻殊异之理、战策承总·悬识攻研、祝圣移涌与其余7.3挑战/千星内容仍只有“即将开启”，不补猜截止。']
+]){
+ const game=GAMES.find(g=>g.id===update[0]);
+ if(!game)throw new Error('Missing game metadata: '+update[0]);
+ game.checked=REVIEW_CHECKED_20261213;game.note=update[1];
+}
