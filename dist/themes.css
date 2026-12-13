@@ -17,18 +17,18 @@
 .sample{border-radius:11px;aspect-ratio:1.95;display:block}
 [data-choice=classic] .sample{background:linear-gradient(#c4cbd2 18%,transparent 18% 28%,#f3f4f6 28% 46%,transparent 46% 54%,#cbd1d8 54% 66%,#fafafa 66% 82%,transparent 82%),#e4e7eb}
 [data-choice=modern] .sample{background:var(--wave)}
-[data-choice=kirby] .sample{background:url(kirby.svg) center/cover,var(--sky)}
-[data-choice=korone] .sample{background:url(korone.svg) center/cover,var(--bread)}
+[data-choice=kirby] .sample{background:url(kirby.svg?v=2) center/cover,var(--sky)}
+[data-choice=korone] .sample{background:url(korone.webp) center bottom/auto 95% no-repeat,var(--bread)}
 html:not([data-theme=classic]){
   --bg:#f5f6f9;--panel:white;--line:#e6e9ef;--gold:#0866ce;--text:#191d28;--muted:#606a7b;--input:#f7f8fb;--radius:20px;--shadow:0 4px 18px #14275008;--hero:var(--wave);--art:none;
   --tint:color-mix(in srgb,var(--gold) 9%,white);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;
 }
 html[data-theme=korone]{
-  --bg:#fffaef;--line:#eed9b9;--gold:#b04617;--text:#512d20;--muted:#865d47;--input:#fff9ed;--hero:var(--bread);--art:url(korone.svg);--shadow:0 4px #efdbb7;--radius:18px;
+  --bg:#fffaef;--line:#eed9b9;--gold:#b04617;--text:#512d20;--muted:#865d47;--input:#fff9ed;--hero:var(--bread);--art:url(korone.webp);--shadow:0 4px #efdbb7;--radius:18px;
 }
 html[data-theme=kirby]{
-  --bg:#f6f5ff;--line:#e5def7;--gold:#b92972;--text:#352d65;--muted:#675e90;--input:#faf7ff;--hero:var(--sky);--art:url(kirby.svg);--shadow:0 6px 18px #7860c413;--radius:25px;
+  --bg:#f6f5ff;--line:#e5def7;--gold:#b92972;--text:#352d65;--muted:#675e90;--input:#faf7ff;--hero:var(--sky);--art:url(kirby.svg?v=2);--shadow:0 6px 18px #7860c413;--radius:25px;
 }
 html:not([data-theme=classic]){
   body,h1,h2,h3{font-family:inherit}
@@ -79,3 +79,9 @@ html:is([data-theme=korone],[data-theme=kirby]) h1{font-weight:850;text-shadow:0
 html[data-theme=kirby] .sigil,html[data-theme=korone] .sigil{font-size:0;background:var(--art) center/auto 100%,var(--tint);border-radius:50%;height:39px}
 html[data-theme=modern] .sigil{background:linear-gradient(145deg,#65baff,#0044cd)}
 html[data-theme=modern] .deadline-heading{padding-right:24%}
+html[data-theme=korone] :is(.deadline-heading,.page-heading)::after{top:7%;background-size:contain;filter:drop-shadow(0 3px 5px #87421a30)}
+html[data-theme=korone] .sigil{background-size:140% auto;background-position:center 12%}
+html[data-theme=kirby] .sigil{background-size:auto 127%;background-position:center 12%}
+@media(max-width:760px){
+  html[data-theme=kirby] :is(.deadline-heading,.page-heading)::after{background-size:auto min(36vw,145px);background-position:center}
+}
