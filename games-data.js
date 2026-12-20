@@ -3639,3 +3639,56 @@ for(const update of [
  if(!game)throw new Error('Missing game metadata: '+update[0]);
  game.checked=REVIEW_CHECKED_20261213;game.note=update[1];
 }
+
+// 2026-12-20 国服公告复核
+{
+const checked='2026-12-20';
+const gold94={checked:checked,source:'https://actff1.web.sdo.com/20241130_GoldTrial/',official:'https://actff1.web.sdo.com/20241130_GoldTrial/',verification:'国服官方第94期专题当期挑战、登记与开奖信息',externalActivity:true};
+addReviewedEvent20261025('ff14','ff14-gold94-duty','黄金的试炼 第94期 · 魔导神门巴别塔','黄金试炼94期','网页活动挑战','2026-12-18T13:00:00+08:00','2026-12-21T00:00:00+08:00','以等级同步方式通关魔导神门巴别塔，取得本期网页登记资格。','指定副本完成期至12月20日23:59:59；完成后数据通常需要数分钟同步。副本通关不会自动领奖，仍须在12月24日13:00前到官方专题登记；幸运奖励于同日13:00起抽取。','登记后领取金碟币铜卡×2，并参与坐骑、宠物或实物等奖励抽取','正式账号，解锁83级副本魔导神门巴别塔，并以等级同步方式完成',{...gold94,dateLabel:'12月18日 13:00 — 12月20日 23:59:59',deadlineLabel:'12/20 23:59:59'});
+addReviewedEvent20261025('ff14','ff14-gold94-register','黄金的试炼 第94期 · 网页登记','黄金试炼登记','网页领奖','2026-12-18T13:00:00+08:00','2026-12-24T13:00:00+08:00','用已完成指定副本的角色在专题页面查询并登记。','每账号每期登记一次；登记截止晚于副本挑战截止，与主体活动关联，不单独计入首页统计。','金碟币铜卡×2及额外奖励抽取资格','已在本期挑战期内完成指定副本，并用对应角色登记',{...gold94,parentEvent:'ff14-gold94-duty',dateLabel:'12月18日 13:00 — 12月24日 13:00',deadlineLabel:'12/24 13:00'});
+addReviewedEvent20261025('ff14','ff14-gold94-draw','黄金的试炼 第94期 · 幸运奖励抽取','黄金试炼开奖','开奖节点','2026-12-24T13:00:00+08:00',null,'官方从本期成功登记账号中抽取额外奖励。','开奖从12月24日13:00开始；虚拟奖励自动发放，实物获奖者须按专题规则及时查看并填写收货信息。','克律索马罗斯、金色魔导复仇者、巨鲶鱼金轿、隆卡黄金笛、黄金大河狸及实物周边等','在第94期登记截止前成功登记',{...gold94,parentEvent:'ff14-gold94-duty',milestone:true,dateLabel:'12月24日 13:00 起抽取'});
+function update(id,fields={}){
+ const e=GAME_EVENTS.find(x=>x.id===id);
+ if(!e)throw Error(id);
+ return Object.assign(e,{checked},fields);
+}
+const winter=update('wow-us-winter-veil-2026',{confirmed:true,source:'https://wow.blizzard.cn/news/24315750/',crossSource:'https://www.wowhead.com/events',verification:'国服冬幕节公告，Wowhead 美服日历交叉核对',dateLabel:'12月15日 — 2027年1月2日',detail:'在铁炉堡或奥格瑞玛参加节日任务。12月25日记得到冬幕树下拆礼物。国服公告仅列活动日期。',condition:'前往阵营主城，具体任务等级以游戏内为准',rewards:'冬幕树礼物、节日任务奖励与成就'});
+delete winter.scheduleReference;
+winter.usCalendar.checked=checked;
+for(const id of ['wow-us-dragonflight-20261217','wow-us-classic-20261224','wow-us-tbc-20261231','wow-us-delves-20261217']){
+ const e=update(id),u=e.usCalendar;
+ const bj=t=>new Date(Date.parse(t)+28800000).toISOString().slice(0,19)+'+08:00';
+ Object.assign(u,{startBeijing:bj(u.startLocal),endBeijing:bj(u.endLocal),dateChecked:checked});
+}
+wowTurbulent.checked=checked;
+for(const id of ['ark-unpermitted-land-rerun','ark-unpermitted-land-shop','ark-above-reality-600m-rerun','ark-unpermitted-land-shop-items','ff14-starlight-2026','end-kokodayo-banner','end-rossi-rerun-1','end-wolfs-blood-claim-1','end-mushroom-intro','end-sanity-supply-dec2','end-arena-tournament','end-lucky-carrot','end-marcher-report','end-sort-gifts-web','end-monument-tyrant','end-secret-walker-fungi'])update(id);
+update('end-lucky-carrot',{timing:'12月23日04:00追加游乐内容。活动持续至版本维护前，维护日期待公告。'});
+const maintenance='https://api.biligame.com/news/18733.action';
+for(const id of [...Object.keys(fgoMaintenanceBoundary20261220),'fgo-final-order-sprint','fgo-final-order-countdown']){
+ const e=update(id,{end:'2026-12-20',endAt:'2026-12-20T11:00:00+08:00',deadlineLabel:'12/20 11:00 维护前',crossSource:maintenance,verification:'国服12月20日维护公告明确列入关闭清单'});
+ delete e.boundaryDate;
+ e.dateLabel=e.dateLabel.split(' — ')[0]+' — 12月20日 11:00 维护前';
+ e.detail=e.detail.replace(/公告中的[^。]*登录奖励[^。]*。|纯登录奖励已按统一规则移除。/g,'').replace('非签到内容包括','活动包括').replace('等；任务','等。任务');
+}
+update('fgo-final-order-eve-202612',{timing:'12月20日11:00关闭主体。任务领奖至12月25日10:59，英灵极点交换至当日13:59，冠位任务至12月29日13:59，领奖至1月7日13:59。'});
+const finalOrder={checked,source:'https://api.biligame.com/news/18734.action',official:'https://game.bilibili.com/fgo/news.html',verification:'FGO简中国服终章开幕公告',externalActivity:false};
+update('fgo-final-order-main-open',{...finalOrder,detail:'12月20日维护后开放，预计16:00结束维护。通关奏章Ⅳ即可，无需通关亚种特异点、5.5章、6.5章及终章序。团体战前还需完成先行开放的主线。'});
+addReviewedEvent20261025('fgo','fgo-final-raid-1223','第2部 终章 · 团体战','终章团体战','团体战','2026-12-23T16:00:00+08:00',null,'全服协力削减团体战血槽，决断战出现后无法继续刷对应团体战。','各敌人的团体战血槽由所有御主共享，耗尽后陆续进入决断战。完成全部决断战后继续主线。','关卡掉落及后续主线开放资格','通关奏章Ⅳ并推进12月20日维护后开放的终章主线',{...finalOrder,dateLabel:'12月23日 16:00 起 · 结束取决于全服进度',deadlineLabel:'决断战出现时结束'});
+addReviewedEvent20261025('fgo','fgo-final-1000-extended','奏章Ⅳ通关 · 1000圣晶石任务延期','1000圣晶石任务','通关应援','2026-12-20','2027-01-01T00:00:00+08:00','通关奏章Ⅳ，满足终章开放条件后领取1000个圣晶石。','12月20日维护后延长原任务期限，已领取的御主不能重复领取。','圣晶石×1000','通关奏章Ⅳ并满足原任务条件',{...finalOrder,startAt:null,startPrecision:'version',dateLabel:'12月20日维护后延长 — 12月31日 23:59',deadlineLabel:'12/31 23:59'});
+const tap20={checked,externalActivity:false,official:'https://ys.mihoyo.com/main/news',verification:'TapTap 原神官方账号西风快报员公告'};
+for(const id of ['gs-73-phase1-character-wishes','gs-73-phase1-weapon-wish']){
+ const e=update(id);
+ Object.assign(e,tap20,{source:'https://www.taptap.cn/moment/881855247218118362',crossSource:e.source,end:'2027-01-05',endAt:'2027-01-05T18:00:00+08:00',dateLabel:'12月16日7.3版本更新后 — 2027年1月5日 17:59',deadlineLabel:'01/05 17:59',detail:e.desc+'本期角色与武器祈愿同时结束。概率和保底规则请查看相应祈愿详情。'});
+}
+update('gs-training-sixth',{crossSource:'https://www.miyoushe.com/ys/article/79232315',timing:'请在1月25日03:59前选定兑换角色，当期未兑换的命星选择机会不保留。'});
+update('gs-miliastra-star-season',{...tap20,source:'https://www.taptap.cn/moment/881912976888565350',end:'2027-01-18',endAt:'2027-01-18T12:00:00+08:00',dateLabel:'12月16日7.3版本更新后 — 1月18日 11:59:59',deadlineLabel:'01/18 11:59:59',condition:'在“我的奇域”发布界面报名汇星季并发布符合主题的作品',detail:'每账号最多投稿两个奇域。同一作品不能由不同账号重复投稿。作品应体现社交互动，使用异步互动可额外加分。',timing:'评审期为1月18日12:00至2月26日10:59:59，之后公示7个自然日。',rewards:'一号创作票券、原石及官方宣传机会'});
+addReviewedEvent20261025('genshin','gs-73-difference','详寻殊异之理 · 差异校对挑战','详寻殊异之理','限时玩法','2026-12-18T10:00:00+08:00','2026-12-28T04:00:00+08:00','用特制留影机旋转、缩放立体映影，找出两组情景的差异。','完成魔神任务第七章第八幕及世界任务「早早失败的『图形对抗学』」后体验更佳，两者均非参加门槛。','原石与培养素材','冒险等阶≥20级，完成序章第三幕「巨龙与自由之歌」',{...tap20,source:'https://www.taptap.cn/moment/881944449540687423',dateLabel:'12月18日 10:00 — 12月28日 03:59',deadlineLabel:'12/28 03:59'});
+for(const [id,note] of Object.entries({
+ wow:'冬幕节持续至1月2日，12月25日可拆礼物。巨龙时代漫游于12月24日05:00结束，接下来是经典旧世。',
+ ff14:'黄金的试炼第94期挑战魔导神门巴别塔，12月20日晚结束，网页登记至24日13:00。星芒节持续至31日。',
+ endfield:'12月23日小刻寻访至11:59，蘑菇引入活动至12:00，网页活动分拣吧！管礼员于12:00开启。下次维护日期待公告。',
+ arknights:'未许之地复刻关卡至12月26日03:59，商店、时装家具与现实之上六百米寻访至30日03:59。',
+ fgo:'12月20日11:00维护，维护后开放终章。12月23日16:00开启团体战，奏章Ⅳ通关1000圣晶石任务延至31日23:59。',
+ genshin:'详寻殊异之理至12月28日03:59，第一期角色和武器祈愿至1月5日17:59，千星创作赛汇星季投稿至1月18日11:59:59。'
+}))Object.assign(GAMES.find(g=>g.id===id),{checked,note});
+}
